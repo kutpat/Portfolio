@@ -3,7 +3,13 @@ import M from './M.astro';
 import PlantStake from './PlantStake.astro';
 import FarmMap from './FarmMap.astro';
 import Photo from './Photo.astro';
+import Tip from './Tip.astro';
 import { profile } from '../data/profile';
+import { copy } from '../data/copy';
+
+// The phrase in the farm intro that opens the "free-range" note
+const phrase = 'free-range software engineer';
+const [leadBefore, leadAfter] = copy.lead.farm.split(phrase);
 ---
 
 <section class="wrap hero" aria-labelledby="hero-h">
@@ -15,7 +21,18 @@ import { profile } from '../data/profile';
       </svg>
     </p>
     <h1 id="hero-h"><M k="heroTitle" /></h1>
-    <p class="lead"><M k="lead" /></p>
+    <p class="lead">
+      <span data-farm
+        >{leadBefore}<Tip id="free-range-note"
+          >{phrase}<Fragment slot="note"
+            ><span class="hand note-title">Like a free-range chicken, just as a computer scientist.</span><span class="note-body"
+              >Serious about the work, not so much about the website. Prefer the straight-faced version? Office mode is one
+              click away, here or in the top right.</span
+            ><button type="button" class="btn note-switch" data-switch-office>Switch to Office mode</button></Fragment
+          ></Tip
+        >{leadAfter}</span
+      ><span data-office>{copy.lead.office}</span>
+    </p>
     <div class="ctas">
       <a class="btn btn-primary" href="#fields"><M k="cta" /></a>
       <a class="btn" href={profile.cv}>Résumé (PDF)</a>
@@ -84,6 +101,29 @@ import { profile } from '../data/profile';
     text-wrap: pretty;
   }
 
+  .note-title {
+    display: block;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--red-text);
+  }
+
+  .note-body {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .note-switch {
+    margin-top: 14px;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    background: var(--parchment);
+    cursor: pointer;
+  }
+
   .ctas {
     margin-top: 26px;
     display: flex;
@@ -134,3 +174,13 @@ import { profile } from '../data/profile';
       repeat-x left bottom;
   }
 </style>
+
+<script>
+  // "Switch to Office mode" in the note uses the real toggle in the header, then closes the note
+  document.querySelectorAll<HTMLButtonElement>('[data-switch-office]').forEach((b) =>
+    b.addEventListener('click', () => {
+      b.closest<HTMLElement>('[popover]')?.hidePopover();
+      document.querySelector<HTMLButtonElement>('button[data-set-mode="office"]')?.click();
+    }),
+  );
+</script>
