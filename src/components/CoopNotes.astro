@@ -1,12 +1,6 @@
 ---
-// The Hatchery and Hall of Hens notes, used on the homepage and the coop page
-import { alumni } from '../data/chickens';
-
-const list = (items: string[]) =>
-  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
-
-const named = alumni.filter((a) => a.name).map((a) => a.name!);
-const unnamed = alumni.filter((a) => !a.name).map((a) => a.breed);
+// The Hatchery and Hall of Hens notes on the homepage
+import { hatcheryText, hallText } from '../data/chickens';
 ---
 
 <div class="notes">
@@ -17,10 +11,7 @@ const unnamed = alumni.filter((a) => !a.name).map((a) => a.breed);
     </svg>
     <div>
       <h3 class="hand">The Hatchery</h3>
-      <p>
-        May 2026: seven Orpington chicks hatched on the farm. Five roosters, two hens. Three stayed: Heribert and two
-        hens from the same hatch.
-      </p>
+      <p>{hatcheryText}</p>
     </div>
   </div>
   <div class="note">
@@ -32,7 +23,7 @@ const unnamed = alumni.filter((a) => !a.name).map((a) => a.breed);
     </svg>
     <div>
       <h3 class="hand">Hall of Hens</h3>
-      <p>{list(named)}, plus unnamed {list(unnamed)}. Coop alumni and part of the farm's story.</p>
+      <p>{hallText}</p>
     </div>
   </div>
 </div>

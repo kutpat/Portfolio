@@ -1,4 +1,4 @@
-// Photos: src/assets/photos/chickens/<slug>.jpg
+// Photos: src/assets/photos/chickens/<slug>.jpg (alumni: photos/alumni/, hatchery: photos/hatchery/)
 export type Chicken = {
   slug: string;
   name?: string;
@@ -16,7 +16,14 @@ export const flock: Chicken[] = [
     title: 'Chief Security Officer',
     since: 'Hatched him myself, May 2026',
   },
-  { slug: 'sisi', name: 'Sisi', breed: 'Bovan hen', title: 'Founding Board Member', since: 'Founding flock, since 2024', note: 'Blind in one eye.' },
+  {
+    slug: 'sisi',
+    name: 'Sisi',
+    breed: 'Bovan hen',
+    title: 'Founding Board Member',
+    since: 'Founding flock, since 2024',
+    note: 'Blind in one eye. The last of the founding five.',
+  },
   { slug: 'victoria', name: 'Victoria', breed: 'Light Sussex hen', since: 'Joined Nov 2026' },
   { slug: 'marans', breed: 'Marans hen', since: 'Joined Nov 2026', note: 'Black with a white neck.' },
   { slug: 'orpington-hen-1', breed: 'Orpington hen', since: 'Same hatch as Heribert, May 2026' },
@@ -30,10 +37,25 @@ export const flock: Chicken[] = [
 export const coopPreview = ['heribert', 'sisi', 'victoria', 'marans'].map((s) => flock.find((c) => c.slug === s)!);
 
 // Hall of Hens: former flock. Never say why they left.
-export const alumni: { name?: string; breed: string }[] = [
-  { name: 'T-bag', breed: 'Sussex hen' },
-  { name: 'Rotbart', breed: 'Bovan hen' },
-  { name: 'Ronaldo', breed: 'Orpington rooster' },
-  { breed: 'Sussex hens' },
-  { breed: 'Orpington roosters' },
+export const alumni: Chicken[] = [
+  { slug: 'ronaldo', name: 'Ronaldo', breed: 'Orpington rooster', since: 'First to hatch, May 2026' },
+  { slug: 't-bag', name: 'T-bag', breed: 'Sussex hen', since: 'Founding flock, 2024' },
+  { slug: 'rotbart', name: 'Rotbart', breed: 'Bovan hen', since: 'Founding flock, 2024' },
+  { slug: 'brothers', name: "Heribert's brothers", breed: 'Orpington roosters', since: 'Hatched May 2026' },
 ];
+
+// The founding flock of 2024 was five hens: Sisi, Rotbart, T-bag, one more Sussex and one more Bovan.
+// The hatch of May 2026: seven chicks, five roosters (Heribert, Ronaldo, three more) and two hens.
+export const hatchery = [
+  { slug: '1-candling', caption: 'Candling the eggs' },
+  { slug: '2-hatched', caption: 'May 2026: just hatched' },
+  { slug: '3-brooder', caption: 'May 10: in the brooder' },
+  { slug: '4-july', caption: 'July: out on the lawn' },
+  { slug: '5-september', caption: 'September: all grown up' },
+];
+
+export const hatcheryText =
+  'May 2026: seven Orpington chicks hatched on the farm, Ronaldo first. Five roosters, two hens. Three stayed: Heribert and two hens from the same hatch.';
+
+export const hallText =
+  "T-bag and Rotbart from the founding flock, plus one more Sussex and one more Bovan. Ronaldo and three more of Heribert's brothers from the hatch. Coop alumni and part of the farm's story.";

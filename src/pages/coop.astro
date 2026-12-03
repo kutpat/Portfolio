@@ -2,8 +2,8 @@
 // Always farm style: whoever opens /coop/ came for the chickens
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Polaroid from '../components/Polaroid.astro';
-import CoopNotes from '../components/CoopNotes.astro';
-import { flock } from '../data/chickens';
+import Photo from '../components/Photo.astro';
+import { flock, alumni, hatchery, hatcheryText, hallText } from '../data/chickens';
 
 const tilts = [-2, 1.5, -1, 2, -1.5, 1];
 const tapes = ['var(--harvest)', 'var(--sage)', 'var(--clay)'];
@@ -28,9 +28,36 @@ const hens = flock.length - roosters;
     <div class="grid">
       {flock.map((c, i) => <Polaroid chicken={c} tilt={tilts[i % tilts.length]} tape={tapes[i % tapes.length]} sizes="(min-width: 900px) 400px, 100vw" />)}
     </div>
+  </section>
 
-    <div class="notes">
-      <CoopNotes />
+  <section class="wrap part" aria-labelledby="hatchery-h">
+    <div class="head">
+      <h2 id="hatchery-h">The Hatchery</h2>
+      <span class="hand note">from egg to rooster</span>
+    </div>
+    <p class="intro">{hatcheryText}</p>
+    <ol class="story">
+      {
+        hatchery.map((h, i) => (
+          <li style={`--tilt: ${tilts[i % tilts.length] * 0.8}deg`}>
+            <figure>
+              <Photo group="hatchery" slug={h.slug} alt={h.caption} label={h.caption} widths={[300, 600]} sizes="(min-width: 900px) 240px, 45vw" />
+              <figcaption class="hand">{h.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap part last" aria-labelledby="hall-h">
+    <div class="head">
+      <h2 id="hall-h">Hall of Hens</h2>
+      <span class="hand note">coop alumni</span>
+    </div>
+    <p class="intro">{hallText}</p>
+    <div class="grid alumni">
+      {alumni.map((c, i) => <Polaroid chicken={c} group="alumni" tilt={tilts[(i + 2) % tilts.length]} tape={tapes[(i + 1) % tapes.length]} sizes="(min-width: 900px) 300px, 100vw" />)}
     </div>
 
     <p class="back"><a href="/">Back to the farm</a></p>
@@ -39,7 +66,15 @@ const hens = flock.length - roosters;
 
 <style>
   .coop {
-    padding-block: 24px 96px;
+    padding-block: 24px 24px;
+  }
+
+  .part {
+    padding-top: 72px;
+  }
+
+  .part.last {
+    padding-bottom: 96px;
   }
 
   .head {
@@ -55,16 +90,22 @@ const hens = flock.length - roosters;
     line-height: 1.02;
   }
 
+  h2 {
+    margin: 0;
+    font-size: clamp(36px, 4vw, 52px);
+    line-height: 1.05;
+  }
+
   .note {
     display: inline-block;
-    font-size: 30px;
+    font-size: 28px;
     color: var(--red-text);
     transform: rotate(-2deg);
   }
 
   .intro {
     margin: 18px 0 0;
-    max-width: 560px;
+    max-width: 620px;
     font-size: 18px;
     text-wrap: pretty;
   }
@@ -76,12 +117,40 @@ const hens = flock.length - roosters;
     gap: 48px 36px;
   }
 
-  .notes {
-    margin-top: 64px;
+  .grid.alumni {
+    margin-top: 48px;
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  }
+
+  /* The hatch as a row of small snapshots, left to right in time */
+  .story {
+    margin: 44px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 28px 20px;
+  }
+
+  .story li {
+    transform: rotate(var(--tilt));
+  }
+
+  .story figure {
+    margin: 0;
+    padding: 8px 8px 10px;
+    background: var(--paper);
+    box-shadow: 3px 4px 0 rgb(41 41 35 / 0.2);
+  }
+
+  .story figcaption {
+    margin-top: 8px;
+    font-size: 21px;
+    line-height: 1.05;
   }
 
   .back {
-    margin: 40px 0 0;
+    margin: 48px 0 0;
     font-weight: 600;
   }
 

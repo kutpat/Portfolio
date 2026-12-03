@@ -5,7 +5,7 @@ export type Milestone = { when: string; name: string; text: string; locked?: boo
 export const milestones: Milestone[] = [
   { when: '2021', name: 'Hello World', text: 'Started Axion' },
   { when: 'Oct 2023', name: 'Planted Roots', text: 'CS at RWTH' },
-  { when: '2024', name: 'First Flock', text: 'Founding chickens', farmOnly: true },
+  { when: '2024', name: 'First Flock', text: 'Five founding hens', farmOnly: true },
   { when: 'Sep 2025', name: 'Across the Sands', text: 'Semester in Oman' },
   { when: 'Mar 2026', name: 'AI Wrangler', text: 'Joined ilert' },
   { when: 'May 2026', name: 'First Hatch', text: '7 Orpington chicks', farmOnly: true },
