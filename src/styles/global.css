@@ -101,15 +101,24 @@ html:not([data-mode='office']) [data-office] {
 }
 
 @media (hover: hover) {
+  .btn:hover {
+    translate: -2px -2px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
   .btn-primary:hover {
     color: var(--parchment);
-    background: var(--ink);
-    border-color: var(--ink);
   }
 
   .btn:not(.btn-primary):hover {
     background: var(--kraft);
     color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: translate 0.15s, box-shadow 0.15s, background-color 0.15s;
   }
 }
 

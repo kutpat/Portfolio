@@ -16,7 +16,7 @@ const name = c.name ?? c.breed;
 const meta = c.name ? `${c.breed} · ${lower(c.since)}` : c.since;
 ---
 
-<figure style={`transform: rotate(${tilt}deg)`}>
+<figure style={`--tilt: ${tilt}deg`}>
   <span class="tape" style={`background: ${tape}; transform: rotate(${-tilt * 1.5}deg)`} aria-hidden="true"></span>
   <Photo group="chickens" slug={c.slug} alt={c.name ? `${c.name}, ${c.breed}` : c.breed} label={name} sizes={sizes} />
   <figcaption>
@@ -34,6 +34,19 @@ const meta = c.name ? `${c.breed} · ${lower(c.since)}` : c.since;
     padding: 12px 12px 18px;
     background: var(--paper);
     box-shadow: 3px 4px 0 rgb(41 41 35 / 0.2);
+    transform: rotate(var(--tilt));
+  }
+
+  /* Picked up for a closer look */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    figure {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    figure:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 5px 7px 0 rgb(41 41 35 / 0.22);
+    }
   }
 
   .tape {
