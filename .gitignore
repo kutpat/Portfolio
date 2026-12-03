@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local notes and design references
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+design/
