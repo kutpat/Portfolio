@@ -1,0 +1,54 @@
+---
+import M from './M.astro';
+import type { CopyKey } from '../data/copy';
+
+interface Props {
+  id: string;
+  k?: CopyKey;
+  title?: string;
+  // Handwritten note next to the heading, farm mode only
+  note?: string;
+}
+
+const { id, k, title, note } = Astro.props;
+---
+
+<div class="head">
+  <div class="title">
+    <h2 id={id}>{k ? <M k={k} /> : title}</h2>
+    {note && <span class="hand note" data-farm>{note}</span>}
+  </div>
+  <slot />
+</div>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(40px, 4.6vw, 60px);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .note {
+    display: inline-block;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--red-text);
+    transform: rotate(-2deg);
+  }
+</style>

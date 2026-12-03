@@ -1,0 +1,272 @@
+---
+// Illustrated map of the real garden. Wide: labels on the map link to the sections.
+// Narrow (phones): numbered pins on the map and a numbered list of links below it.
+import { flock } from '../data/chickens';
+
+// label/pin: [left %, top %]; tilt in degrees
+const areas = [
+  { href: '#fields', name: 'The Orchard', sub: 'projects', label: [9, 39.5], tilt: -2, pin: [17.5, 18] },
+  { href: '#coop', name: 'The Coop', sub: `${flock.length} chickens`, label: [70, 38], tilt: 2, pin: [75, 20] },
+  { href: '#shed', name: 'Tool Shed', sub: 'skills', label: [6, 62], tilt: 1.5, pin: [15.3, 51.8] },
+  { href: '#roots', name: 'The Roots', sub: 'experience & education', label: [37, 59], tilt: -1.5, pin: [50, 42] },
+  { href: '#almanac', name: 'Berry Patch', sub: 'almanac', label: [73, 68], tilt: -2, pin: [82, 55.2] },
+  { href: '#garden', name: 'The Pond', sub: 'garden · in spring', label: [30, 72], tilt: 2, pin: [27.5, 82.5] },
+  { href: '#gate', name: 'Farm Gate', sub: 'contact', label: [57, 88], tilt: -1, pin: [51.25, 91] },
+];
+---
+
+<div class="farm-map">
+  <div class="frame">
+<svg viewBox="0 0 800 560" role="img" aria-label="Illustrated map of the farm: orchard, coop, tool shed, a big tree, berry patch, pond and the farm gate" class="art">
+<g stroke="#8A9A6B" stroke-width="1.6" fill="none" stroke-linecap="round">
+<path d="M40 250 l4 -8 l4 8 M220 262 l4 -8 l4 8 M300 372 l4 -8 l4 8 M486 238 l4 -8 l4 8 M500 404 l4 -8 l4 8 M762 250 l4 -8 l4 8 M44 404 l4 -8 l4 8 M330 540 l4 -8 l4 8 M486 522 l4 -8 l4 8 M770 410 l4 -8 l4 8 M262 34 l4 -8 l4 8 M478 70 l4 -8 l4 8 M330 236 l4 -8 l4 8 M210 390 l4 -8 l4 8 M520 246 l4 -8 l4 8 M700 236 l4 -8 l4 8 M36 40 l4 -8 l4 8 M60 528 l4 -8 l4 8 M478 180 l4 -8 l4 8 M610 400 l4 -8 l4 8"></path>
+</g>
+<!-- fence -->
+<path d="M376 546 H32 Q14 546 14 528 V32 Q14 14 32 14 H768 Q786 14 786 32 V528 Q786 546 768 546 H444" fill="none" stroke="#292923" stroke-width="1.6"></path>
+<path d="M376 546 H32 Q14 546 14 528 V32 Q14 14 32 14 H768 Q786 14 786 32 V528 Q786 546 768 546 H444" fill="none" stroke="#292923" stroke-width="6" stroke-dasharray="3 13"></path>
+<!-- path -->
+<path d="M410 560 C410 500 400 460 410 400 C418 360 410 336 410 322 M410 400 C330 392 240 370 170 340 M410 400 C500 392 590 370 640 372 M410 322 C390 270 300 250 220 236 M410 322 C450 262 540 236 600 212" fill="none" stroke="#292923" stroke-width="20" stroke-linecap="round"></path>
+<path d="M410 560 C410 500 400 460 410 400 C418 360 410 336 410 322 M410 400 C330 392 240 370 170 340 M410 400 C500 392 590 370 640 372 M410 322 C390 270 300 250 220 236 M410 322 C450 262 540 236 600 212" fill="none" stroke="#E2D3AE" stroke-width="15" stroke-linecap="round"></path>
+<!-- orchard -->
+<g transform="translate(70 46)">
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z" fill="#A3B18A" transform="translate(4 4)"></path>
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z M28 52 V80 M28 66 L20 58 M28 62 L36 54" fill="none" stroke="#292923" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="16" cy="22" r="4.5" fill="#DDA15E" stroke="#292923" stroke-width="1.4"></circle><circle cx="38" cy="16" r="4.5" fill="#DDA15E" stroke="#292923" stroke-width="1.4"></circle><circle cx="46" cy="34" r="4.5" fill="#DDA15E" stroke="#292923" stroke-width="1.4"></circle><circle cx="22" cy="38" r="4.5" fill="#DDA15E" stroke="#292923" stroke-width="1.4"></circle>
+<text x="28" y="98" text-anchor="middle" style="font-family: Caveat, cursive; font-size: 17px; font-weight: 700" fill="#5E5A4E">peach</text>
+</g>
+<g transform="translate(176 32)">
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z" fill="#A3B18A" transform="translate(4 4)"></path>
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z M28 52 V80 M28 66 L20 58 M28 62 L36 54" fill="none" stroke="#292923" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="16" cy="24" r="4" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="36" cy="14" r="4" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="48" cy="32" r="4" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="26" cy="40" r="4" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="30" cy="26" r="4" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle>
+<text x="28" y="98" text-anchor="middle" style="font-family: Caveat, cursive; font-size: 17px; font-weight: 700" fill="#5E5A4E">cherry</text>
+</g>
+<g transform="translate(112 136)">
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z" fill="#A3B18A" transform="translate(4 4)"></path>
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z M28 52 V72" fill="none" stroke="#292923" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="18" cy="20" r="5" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="42" cy="22" r="5" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle><circle cx="30" cy="38" r="5" fill="#BC4749" stroke="#292923" stroke-width="1.4"></circle>
+<text x="80" y="58" style="font-family: Caveat, cursive; font-size: 17px; font-weight: 700" fill="#5E5A4E">apple</text>
+</g>
+<!-- coop -->
+<g transform="translate(540 54)">
+<path d="M8 36 H92 V100 H8 Z" fill="#BC4749" transform="translate(4 4)"></path>
+<path d="M0 40 L50 0 L100 40 M8 36 H92 V100 H8 Z M40 100 V78 C40 66 60 66 60 78 V100 M16 100 V120 M84 100 V120 M60 100 L84 132" fill="none" stroke="#292923" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="74" cy="58" r="8" fill="#F5F0E1" stroke="#292923" stroke-width="2.4"></circle>
+</g>
+<g>
+<path d="M656 92 H762 V204 H656 Z" fill="none" stroke="#292923" stroke-width="2.4" stroke-linejoin="round"></path>
+<path d="M670 92 V204 M684 92 V204 M698 92 V204 M712 92 V204 M726 92 V204 M740 92 V204 M754 92 V204 M656 120 H762 M656 148 H762 M656 176 H762" fill="none" stroke="#292923" stroke-width="0.9" opacity="0.5"></path>
+</g>
+<g transform="translate(670 140) scale(0.32)">
+<path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#DDA15E" stroke="#292923" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M27 27 C27 19 32 17 34 23 C35 15 41 14 42 22 C44 16 50 18 47 27 M22 36 L12 39 L22 42 M56 90 L54 106 M74 89 L76 106" fill="#BC4749" stroke="#292923" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<g transform="translate(712 164) scale(0.28)">
+<path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#F5F0E1" stroke="#292923" stroke-width="7" stroke-linejoin="round"></path>
+<path d="M22 36 L12 39 L22 42 M56 90 L54 106 M74 89 L76 106" fill="none" stroke="#292923" stroke-width="7" stroke-linecap="round"></path>
+</g>
+<!-- tool shed -->
+<g transform="translate(62 238)">
+<path d="M8 26 H112 V100 H8 Z" fill="#DDA15E" transform="translate(4 4)"></path>
+<path d="M0 30 L60 0 L120 30 M8 26 H112 V100 H8 Z M20 100 V50 H52 V100 M68 46 H102 V92 H68 Z M72 58 H98 M72 70 H98 M72 82 H98" fill="none" stroke="#292923" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="94" cy="52" r="2.4" fill="#344E41"></circle><circle cx="94" cy="64" r="2.4" fill="#BC4749"></circle><circle cx="94" cy="76" r="2.4" fill="#344E41"></circle>
+</g>
+<!-- big tree -->
+<g transform="translate(352 178) scale(1.5)">
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z" fill="#8A9A6B" transform="translate(3 3)"></path>
+<path d="M0 26 C-4 8 10 -4 26 0 C38 -10 58 -2 58 14 C70 20 68 42 52 46 C44 58 18 58 8 48 C-8 46 -10 30 0 26 Z M24 52 V78 M32 52 V78 M24 78 C18 82 10 84 2 84 M32 78 C38 82 46 84 54 84 M28 78 V88" fill="none" stroke="#292923" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<!-- berry patch -->
+<g stroke="#292923" stroke-width="2">
+<circle cx="584" cy="292" r="12" fill="#A3B18A"></circle><circle cx="620" cy="292" r="12" fill="#A3B18A"></circle><circle cx="656" cy="292" r="12" fill="#A3B18A"></circle><circle cx="692" cy="292" r="12" fill="#A3B18A"></circle><circle cx="728" cy="292" r="12" fill="#A3B18A"></circle>
+<circle cx="584" cy="326" r="12" fill="#A3B18A"></circle><circle cx="620" cy="326" r="12" fill="#A3B18A"></circle><circle cx="656" cy="326" r="12" fill="#A3B18A"></circle><circle cx="692" cy="326" r="12" fill="#A3B18A"></circle><circle cx="728" cy="326" r="12" fill="#A3B18A"></circle>
+</g>
+<g fill="#BC4749"><circle cx="580" cy="288" r="2.6"></circle><circle cx="624" cy="296" r="2.6"></circle><circle cx="652" cy="288" r="2.6"></circle><circle cx="696" cy="296" r="2.6"></circle><circle cx="724" cy="288" r="2.6"></circle><circle cx="588" cy="330" r="2.6"></circle><circle cx="616" cy="322" r="2.6"></circle><circle cx="660" cy="330" r="2.6"></circle><circle cx="688" cy="322" r="2.6"></circle><circle cx="732" cy="330" r="2.6"></circle></g>
+<text x="584" y="364" style="font-family: Caveat, cursive; font-size: 17px; font-weight: 700" fill="#5E5A4E">currants · gooseberries · raspberries</text>
+<!-- pond -->
+<g transform="translate(104 410)">
+<path d="M20 50 C10 20 60 0 120 6 C180 10 230 30 226 60 C222 92 170 104 110 100 C50 96 28 80 20 50 Z" fill="#8FB3AE" transform="translate(4 4)"></path>
+<path d="M20 50 C10 20 60 0 120 6 C180 10 230 30 226 60 C222 92 170 104 110 100 C50 96 28 80 20 50 Z" fill="#B9D0CB" stroke="#292923" stroke-width="2.4" stroke-linejoin="round"></path>
+<path d="M60 40 C70 36 80 36 90 40 M140 76 C150 72 160 72 170 76 M100 62 C108 59 116 59 124 62" fill="none" stroke="#292923" stroke-width="1.6" stroke-linecap="round" opacity="0.6"></path>
+<path d="M70 62 C76 56 86 56 90 62 C86 68 76 68 70 62 Z M90 62 L97 57 V67 Z" fill="#DDA15E" stroke="#292923" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M150 40 C156 34 166 34 170 40 C166 46 156 46 150 40 Z M150 40 L143 35 V45 Z" fill="#BC4749" stroke="#292923" stroke-width="1.6" stroke-linejoin="round"></path>
+<circle cx="190" cy="66" r="9" fill="#A3B18A" stroke="#292923" stroke-width="1.6"></circle><circle cx="46" cy="58" r="7" fill="#A3B18A" stroke="#292923" stroke-width="1.6"></circle>
+</g>
+<!-- flowers & chillies -->
+<g transform="translate(508 430)">
+<path d="M0 0 H170 V64 H0 Z" fill="none" stroke="#292923" stroke-width="2" stroke-dasharray="6 5"></path>
+<g stroke="#292923" stroke-width="1.4">
+<circle cx="20" cy="20" r="5" fill="#DDA15E"></circle><circle cx="44" cy="36" r="5" fill="#BC4749"></circle><circle cx="66" cy="18" r="5" fill="#F5F0E1"></circle><circle cx="90" cy="40" r="5" fill="#DDA15E"></circle><circle cx="22" cy="46" r="5" fill="#F5F0E1"></circle><circle cx="68" cy="48" r="5" fill="#BC4749"></circle>
+</g>
+<path d="M114 18 C124 22 128 34 124 46 M134 14 C144 20 146 32 142 42 M152 20 C160 26 160 38 156 48" fill="none" stroke="#BC4749" stroke-width="5" stroke-linecap="round"></path>
+<text x="0" y="86" style="font-family: Caveat, cursive; font-size: 17px; font-weight: 700" fill="#5E5A4E">flowers &amp; chillies</text>
+</g>
+<!-- wandering rooster -->
+<g transform="translate(452 346) scale(0.34)">
+<path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#DDA15E" stroke="#292923" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M27 27 C27 19 32 17 34 23 C35 15 41 14 42 22 C44 16 50 18 47 27" fill="#BC4749" stroke="#292923" stroke-width="6" stroke-linejoin="round"></path>
+<path d="M100 36 C106 28 114 24 122 24 M104 46 C112 38 120 36 128 38 M22 36 L12 39 L22 42 M56 90 L54 106 M74 89 L76 106" fill="none" stroke="#292923" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+<!-- gate -->
+<path d="M368 528 H382 V556 H368 Z M438 528 H452 V556 H438 Z" fill="#B8935E" stroke="#292923" stroke-width="2.2" stroke-linejoin="round"></path>
+<path d="M382 534 L404 518 M382 550 L404 534 M404 518 V534" fill="none" stroke="#292923" stroke-width="2.2" stroke-linecap="round"></path>
+<!-- compass -->
+<g transform="translate(742 488)">
+<circle r="20" fill="#F5F0E1" stroke="#292923" stroke-width="2"></circle>
+<path d="M0 -15 L5 0 L0 15 L-5 0 Z" fill="#292923"></path>
+<text y="-24" text-anchor="middle" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 700" fill="#292923">N</text>
+</g>
+</svg>
+    {
+      areas.map((a) => (
+        <a class="spot" href={a.href} style={`left: ${a.label[0]}%; top: ${a.label[1]}%; transform: rotate(${a.tilt}deg)`}>
+          <span class="hand spot-name">{a.name}</span>
+          <span class="spot-sub">{a.sub}</span>
+        </a>
+      ))
+    }
+    {
+      areas.map((a, i) => (
+        <span class="pin" style={`left: ${a.pin[0]}%; top: ${a.pin[1]}%`} aria-hidden="true">
+          {i + 1}
+        </span>
+      ))
+    }
+  </div>
+  <ol class="legend" aria-label="Map of the farm">
+    {
+      areas.map((a, i) => (
+        <li>
+          <a href={a.href}>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <span class="hand legend-name">{a.name}</span>
+            <span class="legend-sub">{a.sub}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .farm-map {
+    container-type: inline-size;
+  }
+
+  .frame {
+    position: relative;
+    aspect-ratio: 800 / 560;
+    border: var(--border);
+    border-radius: 10px;
+    background: var(--map-ground);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+  }
+
+  .spot {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px 12px;
+    background: var(--parchment);
+    border: var(--border);
+    border-radius: 6px;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .spot-name {
+    font-size: clamp(18px, 3.3cqi, 26px);
+  }
+
+  .spot-sub {
+    font-size: clamp(11px, 1.5cqi, 12px);
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    .spot:hover {
+      color: var(--ink);
+      background: var(--kraft);
+    }
+  }
+
+  .pin {
+    position: absolute;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    translate: -50% -50%;
+    background: var(--parchment);
+    border: var(--border);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .legend {
+    display: none;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1.5px dashed var(--rule);
+  }
+
+  .legend a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 52px;
+    padding: 6px 0;
+    border-bottom: 1.5px dashed var(--rule);
+    text-decoration: none;
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: var(--border);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .legend-name {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .legend-sub {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @container (max-width: 559px) {
+    .spot {
+      display: none;
+    }
+
+    .pin {
+      display: flex;
+    }
+
+    .legend {
+      display: block;
+    }
+  }
+</style>

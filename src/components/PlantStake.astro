@@ -1,0 +1,59 @@
+---
+import M from './M.astro';
+import type { CopyKey } from '../data/copy';
+
+interface Props {
+  k: CopyKey;
+  name: string;
+  role: string;
+  tilt: number;
+  post: number;
+}
+
+const { k, name, role, tilt, post } = Astro.props;
+---
+
+<div class="stake" style={`transform: rotate(${tilt}deg)`}>
+  <div class="sign">
+    <span class="label"><M k={k} /></span>
+    <span class="hand name">{name}</span>
+    <span class="role">{role}</span>
+  </div>
+  <span class="post" style={`height: ${post}px`} aria-hidden="true"></span>
+</div>
+
+<style>
+  .stake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sign {
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+    padding: 10px 12px;
+    background: var(--kraft);
+    border: var(--border);
+    border-radius: 4px;
+  }
+
+  .name {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .role {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .post {
+    width: 14px;
+    background: var(--wood);
+    border: var(--border);
+    border-top: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  }
+</style>

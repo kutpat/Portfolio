@@ -1,0 +1,98 @@
+---
+import M from './M.astro';
+import PlantStake from './PlantStake.astro';
+import FarmMap from './FarmMap.astro';
+import Photo from './Photo.astro';
+import { profile } from '../data/profile';
+---
+
+<section class="wrap hero" aria-labelledby="hero-h">
+  <div class="intro">
+    <p class="hand kicker" data-farm>
+      welcome to the farm!
+      <svg width="64" height="28" viewBox="0 0 64 28" aria-hidden="true">
+        <path d="M2 20 C18 4 38 4 58 14 M48 6 L58 14 L46 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </p>
+    <h1 id="hero-h"><M k="heroTitle" /></h1>
+    <p class="lead"><M k="lead" /></p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#fields"><M k="cta" /></a>
+      <a class="btn" href={profile.cv}>Résumé (PDF)</a>
+    </div>
+    <div class="stakes" role="list" aria-label="Currently">
+      <div role="listitem"><PlantStake k="stakeVenture" name="Heimfix" role="Founder & CEO" tilt={-2} post={34} /></div>
+      <div role="listitem"><PlantStake k="stakeJob" name="ilert" role="AI SRE Engineer" tilt={1.5} post={26} /></div>
+      <div role="listitem"><PlantStake k="stakeStudies" name="RWTH Aachen" role="M.Sc. Computer Science" tilt={-1} post={38} /></div>
+    </div>
+  </div>
+
+  <div class="visual" data-farm>
+    <FarmMap />
+  </div>
+  <div class="visual" data-office>
+    <Photo group="taylan" slug="portrait" alt="Taylan Kutbay" label="Taylan" ratio="16 / 10" widths={[640, 1280]} sizes="(min-width: 1100px) 800px, 100vw" />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding-block: 24px 72px;
+  }
+
+  .intro {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .visual {
+    flex: 999 1 640px;
+    min-width: 0;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--red-text);
+    transform: rotate(-2deg);
+    transform-origin: left;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(46px, 5.4vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 22px 0 0;
+    max-width: 520px;
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+
+  .ctas {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stakes {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 18px 16px;
+  }
+</style>

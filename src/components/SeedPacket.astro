@@ -1,0 +1,170 @@
+---
+import M from './M.astro';
+import type { SeedPacket } from '../data/projects';
+
+interface Props {
+  packet: SeedPacket;
+  no: number;
+}
+
+const { packet: p, no } = Astro.props;
+---
+
+<article class="packet">
+  <div class="top label">
+    <span><M k="packetBrand" /></span>
+    <span>No. {String(no).padStart(2, '0')}</span>
+  </div>
+  <div class="art" style={`background: ${p.color}`}>
+    {
+      p.art === 'house' && (
+        <svg width="132" height="116" viewBox="0 0 120 106" aria-hidden="true">
+          <path d="M16 50 L60 14 L104 50 V98 H16 Z" fill="#F5F0E1" stroke="#292923" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M48 98 V70 H72 V98" fill="none" stroke="#292923" stroke-width="2.6" stroke-linejoin="round" />
+          <path d="M74 44 L104 74" stroke="#292923" stroke-width="7" stroke-linecap="round" />
+          <circle cx="72" cy="42" r="9" fill="#DDA15E" stroke="#292923" stroke-width="2.6" />
+          <path d="M66 36 L72 42" stroke="#292923" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      )
+    }
+    {
+      p.art === 'bot' && (
+        <svg width="132" height="116" viewBox="0 0 120 106" aria-hidden="true">
+          <path d="M14 18 H106 V70 H54 L36 90 V70 H14 Z" fill="#F5F0E1" stroke="#292923" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="44" cy="42" r="5" fill="#292923" />
+          <circle cx="76" cy="42" r="5" fill="#292923" />
+          <path d="M46 56 C54 62 66 62 74 56 M60 18 V6" fill="none" stroke="#292923" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="60" cy="5" r="4" fill="#BC4749" stroke="#292923" stroke-width="2" />
+        </svg>
+      )
+    }
+    {
+      p.art === 'bell' && (
+        <svg width="132" height="116" viewBox="0 0 120 106" aria-hidden="true">
+          <path d="M60 16 C42 16 32 30 32 50 V66 L24 76 H96 L88 66 V50 C88 30 78 16 60 16 Z" fill="#F5F0E1" stroke="#292923" stroke-width="2.6" stroke-linejoin="round" />
+          <circle cx="60" cy="12" r="4" fill="#F5F0E1" stroke="#292923" stroke-width="2.4" />
+          <circle cx="60" cy="84" r="6" fill="#BC4749" stroke="#292923" stroke-width="2.4" />
+          <path d="M20 38 L10 32 M18 52 H6 M100 38 L110 32 M102 52 H114" fill="none" stroke="#292923" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="88" cy="74" r="12" fill="#DDA15E" stroke="#292923" stroke-width="2.6" />
+          <path d="M97 83 L109 95" stroke="#292923" stroke-width="5" stroke-linecap="round" />
+        </svg>
+      )
+    }
+  </div>
+  <div class="body">
+    <h3>{p.name}</h3>
+    <p class="hand role">{p.role}</p>
+    <dl>
+      {
+        p.facts.map((f) => (
+          <div>
+            <dt class="label">
+              <M k={f.label} />
+            </dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="text">{p.text}</p>
+    <div class="links">
+      {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  .packet {
+    display: flex;
+    flex-direction: column;
+    background: var(--parchment);
+    border: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    padding: 0 14px;
+    background: var(--kraft);
+    border-bottom: var(--border);
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  .art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 170px;
+    border-bottom: var(--border);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 20px 20px 22px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .role {
+    margin: 4px 0 0;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--red-text);
+  }
+
+  dl {
+    margin: 14px 0 0;
+    font-size: 15px;
+  }
+
+  dl div {
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+  }
+
+  dl div:not(:last-child) {
+    border-bottom: 1.5px dashed var(--rule);
+  }
+
+  dt {
+    flex: 0 0 104px;
+    padding-top: 3px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .text {
+    margin: 12px 0 0;
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+
+  .links {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    font-weight: 600;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import M from './M.astro';
+import SectionHead from './SectionHead.astro';
+import SeedPacket from './SeedPacket.astro';
+import ProjectCard from './ProjectCard.astro';
+import { featured, more } from '../data/projects';
+---
+
+<section id="fields" class="band" aria-labelledby="fields-h">
+  <div class="wrap inner">
+    <SectionHead id="fields-h" k="fields" note="projects & ventures, freshly packed" />
+    <div class="packets">
+      {featured.map((p, i) => <SeedPacket packet={p} no={i + 1} />)}
+    </div>
+    <h3 class="more"><M k="more" /></h3>
+    <div class="cards">
+      {more.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--parchment-dark);
+    border-block: var(--border);
+  }
+
+  .inner {
+    padding-block: 72px 80px;
+  }
+
+  .packets {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+    gap: 32px;
+  }
+
+  .more {
+    margin: 56px 0 0;
+    font-size: 28px;
+  }
+
+  .cards {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 18px;
+  }
+</style>
