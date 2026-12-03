@@ -7,12 +7,23 @@ import { garden } from '../data/garden';
   <SectionHead id="garden-h" title="The Garden" note="photos once spring comes" />
   <div class="beds">
     {
-      garden.map((b) => (
-        <div class="bed">
-          <h3 class="hand">{b.bed}</h3>
+      garden.map((b, i) => (
+        <div class:list={['bed', { pond: b.bed === 'Water' }]} style={`--tilt: ${[-2, 1.5, -1, 2][i % 4]}deg`}>
+          <h3 class="hand sign">{b.bed}</h3>
           <ul>
             {b.plants.map((p) => (
-              <li>{p}</li>
+              <li>
+                {b.bed === 'Water' ? (
+                  <svg width="22" height="12" viewBox="0 0 30 16" aria-hidden="true">
+                    <path d="M4 8 C10 0 22 0 26 8 C22 16 10 16 4 8 Z M4 8 L-2 2 V14 Z" fill="#DDA15E" stroke="#292923" stroke-width="1.8" stroke-linejoin="round" transform="translate(3 0)" />
+                  </svg>
+                ) : (
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 16 V8 M8 10 C4 10 2 7 2 3 C6 3 8 6 8 9 M8 8 C8 4 10 1 14 1 C14 5 12 8 8 8" fill="#A3B18A" stroke="#292923" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+                  </svg>
+                )}
+                {p}
+              </li>
             ))}
           </ul>
         </div>
@@ -27,42 +38,74 @@ import { garden } from '../data/garden';
   }
 
   .beds {
-    margin-top: 36px;
+    margin-top: 48px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    border: 2px dashed var(--ink);
-    border-radius: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 40px 28px;
   }
 
+  /* Raised beds: a wooden frame around soil */
   .bed {
-    padding: 18px 22px 20px;
+    position: relative;
+    padding: 34px 24px 24px;
+    background: var(--kraft);
+    border: var(--border);
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 9px var(--wood),
+      inset 0 0 0 11px var(--ink),
+      4px 4px 0 var(--ink);
   }
 
-  .bed + .bed {
-    border-left: 1.5px dashed var(--rule);
+  .bed.pond {
+    background: var(--pond);
+    border-radius: 46% 54% 44% 56% / 38% 42% 58% 62%;
+    box-shadow: 5px 5px 0 var(--pond-dark);
+    padding-inline: 32px;
   }
 
-  h3 {
+  .sign {
+    position: absolute;
+    left: 18px;
+    top: -18px;
     margin: 0;
-    font-size: 28px;
-    line-height: 1;
+    padding: 1px 12px;
+    background: var(--parchment);
+    border: var(--border);
+    border-radius: 4px;
+    font-size: 24px;
+    line-height: 1.2;
+    transform: rotate(var(--tilt));
+  }
+
+  .pond .sign {
+    left: 50%;
+    translate: -50% 0;
   }
 
   ul {
-    margin: 10px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: 15px;
+    font-weight: 500;
   }
 
-  li + li {
-    margin-top: 2px;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
   }
 
-  @media (max-width: 520px) {
-    .bed + .bed {
-      border-left: 0;
-      border-top: 1.5px dashed var(--rule);
-    }
+  li svg {
+    flex: none;
+  }
+
+  .pond ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
   }
 </style>

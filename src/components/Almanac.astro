@@ -1,6 +1,10 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { milestones, level, levelTitle, nextUp } from '../data/milestones';
+
+// Rubber stamps: each one a little crooked, in one of three inks
+const inks = ['var(--ink)', 'var(--forest)', 'var(--red-text)'];
+const tilts = [-4, 3, -2, 5, -3, 2, -5, 4, -1, 3, 0];
 ---
 
 <section id="almanac" class="wrap almanac" aria-labelledby="almanac-h">
@@ -20,8 +24,17 @@ import { milestones, level, levelTitle, nextUp } from '../data/milestones';
     <ol>
       {
         milestones.map((m, i) => (
-          <li class:list={['stamp', { alt: i % 2 === 1, locked: m.locked }]}>
+          <li
+            class:list={['stamp', { alt: i % 2 === 1, locked: m.locked }]}
+            style={`--stamp-ink: ${inks[i % inks.length]}; --tilt: ${tilts[i % tilts.length]}deg`}
+          >
             <div class="ring">
+              {m.locked && (
+                <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+                  <path d="M4 9 V6 C4 3 6 1 9 1 C12 1 14 3 14 6 V9" fill="none" stroke="#292923" stroke-width="2" />
+                  <rect x="2" y="9" width="14" height="10" rx="2" fill="#E2D3AE" stroke="#292923" stroke-width="2" />
+                </svg>
+              )}
               <span class="when">{m.when}</span>
               <span class="name">{m.name}</span>
               <span class="text">{m.text}</span>
@@ -115,8 +128,19 @@ import { milestones, level, levelTitle, nextUp } from '../data/milestones';
     aspect-ratio: 1 / 1;
     padding: 6px;
     background: var(--parchment);
-    border: var(--border);
+    border: 2px solid var(--stamp-ink);
     border-radius: 50%;
+    transform: rotate(var(--tilt));
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .stamp {
+      transition: transform 0.2s;
+    }
+
+    .stamp:hover {
+      transform: rotate(0deg) scale(1.04);
+    }
   }
 
   .stamp.alt {
@@ -130,7 +154,7 @@ import { milestones, level, levelTitle, nextUp } from '../data/milestones';
     align-items: center;
     justify-content: center;
     padding: 10px;
-    border: 1.5px dashed var(--ink);
+    border: 1.5px dashed var(--stamp-ink);
     border-radius: 50%;
     text-align: center;
   }
@@ -139,12 +163,14 @@ import { milestones, level, levelTitle, nextUp } from '../data/milestones';
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.06em;
+    color: var(--stamp-ink);
   }
 
   .name {
     font-family: var(--serif);
     font-size: 17px;
     line-height: 1.1;
+    color: var(--stamp-ink);
   }
 
   .text {
@@ -157,7 +183,8 @@ import { milestones, level, levelTitle, nextUp } from '../data/milestones';
   .stamp.locked {
     background: transparent;
     border: 2px dashed var(--placeholder-line);
-    opacity: 0.6;
+    opacity: 0.7;
+    transform: none;
   }
 
   .stamp.locked .ring {
