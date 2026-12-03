@@ -11,7 +11,7 @@ const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 
 <section id="coop" class="wrap coop" aria-labelledby="coop-h" data-farm>
   <SectionHead id="coop-h" title="The Coop" note="the actual team">
-    <a class="all" href="/coop/">Meet all {count}</a>
+    <a class="btn" href="/coop/">Meet all {count}</a>
   </SectionHead>
   <div class="grid">
     {coopPreview.map((c, i) => <Polaroid chicken={c} tilt={tilts[i % tilts.length]} tape={tapes[i % 2]} />)}
@@ -24,13 +24,6 @@ const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 <style>
   .coop {
     padding-block: 80px 40px;
-  }
-
-  .all {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
   }
 
   .grid {
