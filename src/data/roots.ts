@@ -16,7 +16,7 @@ export const work: RootEntry[] = [
     text: 'AI agents for incident response: root cause investigation, conversational investigation, incident summaries and postmortems.',
   },
   {
-    when: '2026 to now',
+    when: 'Apr 2026 to now',
     title: 'Founder & CEO',
     org: 'Heimfix',
     href: 'https://heimfix.com',
@@ -42,7 +42,7 @@ export const education: RootEntry[] = [
     when: 'Oct 2023 to Sep 2026',
     title: 'B.Sc. Computer Science',
     org: 'RWTH Aachen',
-    text: 'Finished in standard time. Thesis: Evaluating Semantic Enrichment (SemRich), with an interview study.',
+    text: 'Finished in standard time. Thesis: Analytical Evaluation of Semantic Enrichment for Semi-Structured Interview Transcripts.',
     extra: [
       'Lab course: embedded operating system in C on an ATmega microcontroller',
       'Lab course: multi-agent AI text adventure',

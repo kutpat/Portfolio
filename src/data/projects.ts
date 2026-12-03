@@ -29,6 +29,7 @@ export const featured: SeedPacket[] = [
     },
     facts: [
       { label: 'variety', value: 'Marketplace for local tradespeople' },
+      { label: 'sown', value: 'April 2026' },
       { label: 'sprouted', value: 'Live since Nov 28, 2026' },
       { label: 'region', value: 'Cologne & Leverkusen' },
       { label: 'notes', value: 'TypeScript, React, NestJS, PostgreSQL, Prisma, Docker, monorepo' },
@@ -84,11 +85,11 @@ export type SmallProject = {
 // "More from the fields", newest first
 export const more: SmallProject[] = [
   {
-    name: 'SemRich',
+    name: 'Evaluating SemRich',
     year: '2026',
-    tech: "Bachelor's thesis",
-    text: 'Evaluating Semantic Enrichment, backed by an interview study. RWTH Aachen.',
-    pdf: { label: 'Read the thesis (PDF)', href: '/semrich-thesis.pdf' },
+    tech: "Bachelor's thesis, RWTH Aachen · LLM evaluation",
+    text: 'A claim-by-claim method, metrics and a desktop tool for judging LLM-based semantic enrichment of interview transcripts. Two raters judged 5,592 generated claims: none contradicted its input.',
+    pdf: { label: 'Thesis (PDF)', href: '/thesis.pdf' },
   },
   {
     name: 'Axion Transparency Log',
