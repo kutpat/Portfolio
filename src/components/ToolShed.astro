@@ -1,0 +1,182 @@
+---
+import SectionHead from './SectionHead.astro';
+import { shelves } from '../data/skills';
+
+const lids = ['var(--harvest)', 'var(--barn)', 'var(--sage)', 'var(--clay)', 'var(--kraft)', 'var(--forest)'];
+const fills = ['var(--sage)', 'var(--harvest)', 'var(--clay)', 'var(--pond)', 'var(--grass)'];
+
+// Same jar, same look, on every build
+const jarStyle = (i: number) =>
+  [
+    `--lid: ${lids[i % lids.length]}`,
+    `--fill: ${fills[(i * 2) % fills.length]}`,
+    `--level: ${30 + ((i * 17) % 35)}%`,
+    `--extra: ${(i % 3) * 8}px`,
+    `--tilt: ${[-2, 1, 0, 2, -1][i % 5]}deg`,
+  ].join('; ');
+
+let n = 0;
+---
+
+<section id="shed" class="wrap shed" aria-labelledby="shed-h">
+  <SectionHead id="shed-h" k="shed" note="what's on the shelves" />
+
+  <div class="cabinet" data-farm>
+    {
+      shelves.map((shelf) => (
+        <div class="shelf">
+          <h3 class="hand shelf-name">{shelf.name}</h3>
+          <ul>
+            {shelf.jars.map((jar) => (
+              <li style={jarStyle(n++)}>
+                <span class="jar">
+                  <span class="lid" aria-hidden="true" />
+                  <span class="glass">
+                    <span class="jam" aria-hidden="true" />
+                    <span class="tag">{jar}</span>
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <dl class="plain" data-office>
+    {
+      shelves.map((shelf) => (
+        <div>
+          <dt>{shelf.name}</dt>
+          <dd>{shelf.jars.join(', ')}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .shed {
+    padding-block: 40px;
+  }
+
+  .cabinet {
+    margin-top: 40px;
+    padding: 12px clamp(14px, 2.4vw, 32px) 28px;
+    background: var(--parchment-dark);
+    border: var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+  }
+
+  .shelf-name {
+    margin: 20px 0 0;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each slot carries its piece of the plank, so every wrapped row gets a full shelf */
+  li {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+    padding: 14px 8px 16px;
+  }
+
+  li::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 16px;
+    background: var(--wood);
+    border-block: var(--border);
+  }
+
+  .jar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lid {
+    width: calc(100% - 18px);
+    height: 12px;
+    background: var(--lid);
+    border: var(--border);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .glass {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: calc(20px + var(--extra)) 10px 16px;
+    margin-top: -2px;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: 10px 10px 16px 16px;
+    overflow: hidden;
+  }
+
+  .jam {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: var(--level);
+    background: var(--fill);
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .tag {
+    position: relative;
+    padding: 3px 8px;
+    background: var(--parchment);
+    border: 1.5px solid var(--ink);
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: rotate(var(--tilt));
+  }
+
+  .plain {
+    margin: 32px 0 0;
+    display: grid;
+    gap: 14px;
+    max-width: 900px;
+  }
+
+  .plain div {
+    display: grid;
+    grid-template-columns: minmax(130px, 200px) 1fr;
+    gap: 4px 20px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed var(--rule);
+  }
+
+  .plain dt {
+    font-weight: 600;
+  }
+
+  .plain dd {
+    margin: 0;
+  }
+
+  @media (max-width: 520px) {
+    .plain div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

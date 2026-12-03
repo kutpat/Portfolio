@@ -1,0 +1,153 @@
+---
+import SectionHead from './SectionHead.astro';
+import { work, education, type RootEntry } from '../data/roots';
+
+const columns: { title: string; entries: RootEntry[] }[] = [
+  { title: 'Work', entries: work },
+  { title: 'Education', entries: education },
+];
+---
+
+<section id="roots" class="wrap roots" aria-labelledby="roots-h">
+  <SectionHead id="roots-h" k="roots" note="where it all grows from" />
+  <div class="ledger">
+    {
+      columns.map((col) => (
+        <div class="col">
+          <h3>{col.title}</h3>
+          <div class="trunk">
+            <svg class="root" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M12 0 C6 60 18 110 12 170 C6 230 18 290 11 350 C9 370 13 385 12 400 M12 120 C18 128 22 134 24 146 M11 260 C5 268 2 276 0 290"
+                fill="none"
+                stroke="#292923"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <ol>
+              {col.entries.map((e) => (
+                <li>
+                  <p class="hand when">{e.when}</p>
+                  <div>
+                    <h4>{e.title}</h4>
+                    <p class="org">{e.href ? <a href={e.href}>{e.org}</a> : e.org}</p>
+                    <p class="text">{e.text}</p>
+                    {e.extra && (
+                      <ul class="extra">
+                        {e.extra.map((x) => (
+                          <li>{x}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .roots {
+    padding-block: 80px 40px;
+  }
+
+  .ledger {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+    gap: 40px 56px;
+  }
+
+  .col {
+    container-type: inline-size;
+  }
+
+  h3 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .trunk {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .root {
+    position: absolute;
+    left: 2px;
+    top: 4px;
+    width: 24px;
+    height: calc(100% - 4px);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol > li {
+    position: relative;
+    padding-bottom: 28px;
+  }
+
+  /* A knot on the root for every entry */
+  ol > li::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--harvest);
+    border: var(--border);
+    border-radius: 50%;
+  }
+
+  @container (min-width: 520px) {
+    ol > li {
+      display: grid;
+      grid-template-columns: 8.5em 1fr;
+      gap: 0 20px;
+    }
+  }
+
+  .when {
+    margin: 0 0 4px;
+    font-size: 22px;
+    line-height: 1.05;
+    color: var(--red-text);
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .org {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .text {
+    margin: 6px 0 0;
+    font-size: 15px;
+    text-wrap: pretty;
+  }
+
+  .extra {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>
