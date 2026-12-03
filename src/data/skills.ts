@@ -1,5 +1,6 @@
 // Tool Shed: one tag on the tool rail per group. Names only, no levels.
-export const toolGroups: { name: string; tools: string[] }[] = [
+// farmOnly groups stay out of the office mode skills list.
+export const toolGroups: { name: string; tools: string[]; farmOnly?: boolean }[] = [
   { name: 'Languages', tools: ['TypeScript', 'Python', 'Rust', 'Java', 'Go', 'C'] },
   {
     name: 'Web & backend',
@@ -11,4 +12,9 @@ export const toolGroups: { name: string; tools: string[] }[] = [
   },
   { name: 'ML & data', tools: ['PyTorch', 'Time series', 'Pandas', 'Process mining'] },
   { name: 'Infrastructure', tools: ['Docker', 'Linux', 'Git', 'Grafana'] },
+  {
+    name: 'Gardening',
+    tools: ['Spade', 'Rake', 'Hoe', 'Pruning shears', 'Watering can', 'Hose', 'Wheelbarrow'],
+    farmOnly: true,
+  },
 ];

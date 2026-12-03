@@ -2,7 +2,7 @@
 import SectionHead from './SectionHead.astro';
 import { toolGroups } from '../data/skills';
 
-const tilts = [-2, 1.5, -1, 2, -1.5];
+const tilts = [-2, 1.5, -1, 2, -1.5, 1];
 ---
 
 <section id="shed" class="wrap shed" aria-labelledby="shed-h">
@@ -29,12 +29,14 @@ const tilts = [-2, 1.5, -1, 2, -1.5];
 
   <dl class="plain" data-office>
     {
-      toolGroups.map((g) => (
-        <div>
-          <dt>{g.name}</dt>
-          <dd>{g.tools.join(', ')}</dd>
-        </div>
-      ))
+      toolGroups
+        .filter((g) => !g.farmOnly)
+        .map((g) => (
+          <div>
+            <dt>{g.name}</dt>
+            <dd>{g.tools.join(', ')}</dd>
+          </div>
+        ))
     }
   </dl>
 </section>
@@ -57,9 +59,9 @@ const tilts = [-2, 1.5, -1, 2, -1.5];
     }
   }
 
-  @media (min-width: 960px) {
+  @media (min-width: 1180px) {
     .rail {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 
