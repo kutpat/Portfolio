@@ -8,13 +8,13 @@ export const copy = {
 
   heroTitle: { farm: 'Growing software. Raising chickens.', office: 'Taylan Kutbay, software engineer.' },
   lead: {
-    farm: "I'm Taylan Kutbay, a free-range software engineer from Cologne. I build AI agents for incident response at ilert, run Heimfix, my marketplace for local tradespeople, and study for my Master's at RWTH Aachen. Nine chickens keep an eye on things.",
+    farm: "I'm Taylan Kutbay, a free-range software engineer from Cologne. I build AI agents for incident response at ilert and run Heimfix, my marketplace for local tradespeople. I also lead the tech at Axion, a crypto trading community of 100,000+ members, and study for my Master's at RWTH Aachen. Nine chickens keep an eye on things.",
     office:
       'AI SRE Engineer at ilert, Founder & CEO of Heimfix, Co-Founder & CTO of Axion, and M.Sc. Computer Science student at RWTH Aachen.',
   },
   cta: { farm: 'Take the tour', office: 'See projects' },
+  stakeStartup: { farm: 'Startup', office: 'Company' },
   stakeVenture: { farm: 'Venture', office: 'Company' },
-  stakeCommunity: { farm: 'Community', office: 'Company' },
   stakeJob: { farm: 'Day job', office: 'Role' },
   stakeStudies: { farm: 'Studies', office: 'Studies' },
 
