@@ -1,42 +1,25 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { shelves } from '../data/skills';
+import { toolGroups } from '../data/skills';
 
-const lids = ['var(--harvest)', 'var(--barn)', 'var(--sage)', 'var(--clay)', 'var(--kraft)', 'var(--forest)'];
-const fills = ['var(--sage)', 'var(--harvest)', 'var(--clay)', 'var(--pond)', 'var(--grass)'];
-
-// Same jar, same look, on every build
-const jarStyle = (i: number) =>
-  [
-    `--lid: ${lids[i % lids.length]}`,
-    `--fill: ${fills[(i * 2) % fills.length]}`,
-    `--level: ${30 + ((i * 17) % 35)}%`,
-    `--extra: ${(i % 3) * 8}px`,
-    `--tilt: ${[-2, 1, 0, 2, -1][i % 5]}deg`,
-  ].join('; ');
-
-let n = 0;
+const tilts = [-2, 1.5, -1, 2, -1.5];
 ---
 
 <section id="shed" class="wrap shed" aria-labelledby="shed-h">
-  <SectionHead id="shed-h" k="shed" note="what's on the shelves" />
+  <SectionHead id="shed-h" k="shed" note="what's on the rail" />
 
-  <div class="cabinet" data-farm>
+  <!-- One wooden rail; each group hangs from it on a kraft tag -->
+  <div class="rail" data-farm>
     {
-      shelves.map((shelf) => (
-        <div class="shelf">
-          <h3 class="hand shelf-name">{shelf.name}</h3>
+      toolGroups.map((g, i) => (
+        <div class="group">
+          <span class="hook" aria-hidden="true" />
+          <h3 class="hand tag" style={`--tilt: ${tilts[i % tilts.length]}deg`}>
+            {g.name}
+          </h3>
           <ul>
-            {shelf.jars.map((jar) => (
-              <li style={jarStyle(n++)}>
-                <span class="jar">
-                  <span class="lid" aria-hidden="true" />
-                  <span class="glass">
-                    <span class="jam" aria-hidden="true" />
-                    <span class="tag">{jar}</span>
-                  </span>
-                </span>
-              </li>
+            {g.tools.map((t) => (
+              <li>{t}</li>
             ))}
           </ul>
         </div>
@@ -46,10 +29,10 @@ let n = 0;
 
   <dl class="plain" data-office>
     {
-      shelves.map((shelf) => (
+      toolGroups.map((g) => (
         <div>
-          <dt>{shelf.name}</dt>
-          <dd>{shelf.jars.join(', ')}</dd>
+          <dt>{g.name}</dt>
+          <dd>{g.tools.join(', ')}</dd>
         </div>
       ))
     }
@@ -58,33 +41,83 @@ let n = 0;
 
 <style>
   .shed {
-    padding-block: 40px;
+    padding-block: 40px 64px;
   }
 
-  .cabinet {
+  .rail {
     margin-top: 40px;
-    padding: 12px clamp(14px, 2.4vw, 32px) 28px;
-    background: var(--parchment-dark);
-    border: var(--border);
-    border-radius: 6px;
-    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
   }
 
-  /* Shelf names on kraft tags, hole and all */
-  .shelf-name {
+  @media (min-width: 600px) {
+    .rail {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .rail {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .group {
+    position: relative;
+    min-width: 0;
+    padding-inline: 14px;
+  }
+
+  /* Each group carries its own board; side by side they make one rail */
+  .group::before {
+    content: '';
+    display: block;
+    height: 16px;
+    margin-inline: -14px;
+    background: var(--wood);
+    border: var(--border);
+    border-bottom-width: 3px;
+  }
+
+  /* Nail in the rail and the string down to the tag */
+  .hook {
+    position: absolute;
+    left: 28px;
+    top: 3px;
+    width: 10px;
+    height: 10px;
+    background: var(--parchment);
+    border: var(--border);
+    border-radius: 50%;
+  }
+
+  .hook::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    width: 2px;
+    height: 30px;
+    background: var(--ink);
+  }
+
+  .tag {
     position: relative;
     display: inline-block;
-    margin: 24px 0 0 4px;
-    padding: 2px 14px 2px 26px;
+    max-width: calc(100% - 4px);
+    margin: 28px 0 0 4px;
+    padding: 2px 10px 2px 24px;
     background: var(--kraft);
     border: var(--border);
     border-radius: 4px;
-    font-size: 24px;
-    line-height: 1.2;
-    transform: rotate(-1.5deg);
+    font-size: clamp(19px, 1.6vw, 22px);
+    line-height: 1.15;
+    transform: rotate(var(--tilt));
+    transform-origin: 28px 0;
   }
 
-  .shelf-name::before {
+  .tag::before {
     content: '';
     position: absolute;
     left: 8px;
@@ -92,125 +125,17 @@ let n = 0;
     width: 9px;
     height: 9px;
     margin-top: -4.5px;
-    background: var(--parchment-dark);
+    background: var(--parchment);
     border: 1.5px solid var(--ink);
     border-radius: 50%;
   }
 
-  .shelf:nth-child(even) .shelf-name {
-    transform: rotate(1deg);
-  }
-
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    margin: 0;
-    padding: 0;
+    margin: 16px 0 0;
+    padding: 0 0 0 8px;
     list-style: none;
-  }
-
-  /* Each slot carries its piece of the plank, so every wrapped row gets a full shelf */
-  li {
-    position: relative;
-    flex: 1 0 auto;
-    display: flex;
-    justify-content: center;
-    padding: 14px 8px 16px;
-  }
-
-  li::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 16px;
-    background: var(--wood);
-    border-block: var(--border);
-  }
-
-  .jar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .lid {
-    width: calc(100% - 18px);
-    height: 12px;
-    background: var(--lid);
-    border: var(--border);
-    border-radius: 3px 3px 0 0;
-  }
-
-  .glass {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 92px;
-    padding: calc(20px + var(--extra)) 10px 16px;
-    margin-top: -2px;
-    background: var(--paper);
-    border: var(--border);
-    border-radius: 10px 10px 16px 16px;
-    overflow: hidden;
-  }
-
-  .jam {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: var(--level);
-    background: var(--fill);
-    border-top: 1.5px solid var(--ink);
-  }
-
-  /* A glint on the glass */
-  .glass::after {
-    content: '';
-    position: absolute;
-    z-index: 1;
-    left: 7px;
-    top: 9px;
-    width: 4px;
-    height: 38%;
-    background: var(--paper);
-    border-radius: 2px;
-    opacity: 0.9;
-  }
-
-  .tag {
-    position: relative;
-    z-index: 2;
-    padding: 3px 8px;
-    background: var(--parchment);
-    border: 1.5px solid var(--ink);
-    border-radius: 3px;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    transform: rotate(var(--tilt));
-  }
-
-  /* Smaller jars on phones, so a shelf holds three or four */
-  @media (max-width: 560px) {
-    li {
-      padding: 12px 3px 16px;
-    }
-
-    .lid {
-      width: calc(100% - 12px);
-      height: 10px;
-    }
-
-    .glass {
-      min-width: 0;
-      padding: calc(14px + var(--extra) / 2) 5px 10px;
-    }
-
-    .tag {
-      padding: 2px 5px;
-      font-size: 12.5px;
-    }
+    font-size: 16px;
+    line-height: 1.8;
   }
 
   .plain {
@@ -239,6 +164,10 @@ let n = 0;
   @media (max-width: 520px) {
     .plain div {
       grid-template-columns: 1fr;
+    }
+
+    .tag {
+      padding-right: 8px;
     }
   }
 </style>
