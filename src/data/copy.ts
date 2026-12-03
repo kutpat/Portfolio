@@ -26,6 +26,7 @@ export const copy = {
   region: { farm: 'Grows in', office: 'Market' },
   yield: { farm: 'Yield', office: 'Scale' },
   notes: { farm: 'Planting notes', office: 'Stack' },
+  soil: { farm: 'Soil', office: 'Data & infra' },
   more: { farm: 'More from the fields', office: 'More projects' },
 
   roots: { farm: 'The Roots', office: 'Experience & Education' },
