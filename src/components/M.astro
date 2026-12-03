@@ -1,0 +1,12 @@
+---
+// Mode text: renders the farm and the office version, CSS shows the active one.
+import { copy, type CopyKey } from '../data/copy';
+
+interface Props {
+  k: CopyKey;
+}
+
+const { farm, office } = copy[Astro.props.k];
+---
+
+{farm === office ? farm : <><span data-farm>{farm}</span><span data-office>{office}</span></>}

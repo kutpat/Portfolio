@@ -1,0 +1,35 @@
+:root {
+  /* Paper and ink */
+  --parchment: #f5f0e1;
+  --parchment-dark: #ede5cf;
+  --paper: #fffdf6;
+  --map-ground: #efe8d2;
+  --kraft: #e2d3ae;
+  --ink: #292923;
+  --muted: #5e5a4e;
+  --rule: #b8ad92;
+  --placeholder-line: #8c8471;
+
+  /* Farm colors */
+  --forest: #344e41;
+  --sage: #a3b18a;
+  --harvest: #dda15e;
+  --barn: #bc4749;
+  --red-text: #a23b3d;
+  --pond: #b9d0cb;
+  --pond-dark: #8fb3ae;
+  --clay: #e4b7a8;
+  --wood: #b8935e;
+  --grass: #8a9a6b;
+
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --hand: 'Caveat', cursive;
+
+  --wrap: 1360px;
+  --gutter: clamp(20px, 3.6vw, 48px);
+  --border: 2px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+
+  color-scheme: light;
+}

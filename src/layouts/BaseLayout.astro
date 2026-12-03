@@ -1,38 +1,59 @@
 ---
-const { title = "Portfolio", description = "Portfolio website" } = Astro.props;
+import '@fontsource/young-serif';
+import '@fontsource-variable/inter';
+import '@fontsource/caveat/700.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = 'Taylan Kutbay - The Code Farm',
+  description = 'Taylan Kutbay, software engineer from Cologne. AI SRE Engineer at ilert, Founder & CEO of Heimfix, Co-Founder & CTO of Axion, M.Sc. Computer Science at RWTH Aachen.',
+  noindex = false,
+} = Astro.props;
+
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-mode="farm">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#09090b" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {pageUrl && !noindex && <link rel="canonical" href={pageUrl} />}
+    <meta name="theme-color" content="#F5F0E1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
 
-    <!-- Prevent theme flash -->
+    <!-- Farm or office mode, set before the first paint. ?mode=office links win and are remembered. -->
     <script is:inline>
       (() => {
+        const q = new URLSearchParams(location.search).get('mode');
+        let stored = null;
         try {
-          const stored = localStorage.getItem("theme");
-          const useDark = stored ? stored === "dark" : true;
-          if (useDark) document.documentElement.classList.add("dark");
+          if (q === 'farm' || q === 'office') localStorage.setItem('mode', q);
+          stored = localStorage.getItem('mode');
         } catch {}
+        document.documentElement.dataset.mode = (q || stored) === 'office' ? 'office' : 'farm';
       })();
     </script>
   </head>
 
-  <body class="min-h-screen antialiased">
-    <!-- premium background -->
-    <div class="pointer-events-none fixed inset-0 -z-10">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(99,102,241,0.20),transparent_38%),radial-gradient(circle_at_80%_20%,rgba(34,211,238,0.18),transparent_40%),radial-gradient(circle_at_50%_100%,rgba(244,244,245,0.35),transparent_45%)] dark:bg-[radial-gradient(circle_at_20%_10%,rgba(99,102,241,0.18),transparent_40%),radial-gradient(circle_at_80%_20%,rgba(34,211,238,0.14),transparent_45%),radial-gradient(circle_at_50%_110%,rgba(24,24,27,0.6),transparent_45%)]"></div>
-      <div class="absolute inset-0 [background-image:radial-gradient(rgba(24,24,27,0.15)_1px,transparent_0)] [background-size:22px_22px] dark:[background-image:radial-gradient(rgba(244,244,245,0.06)_1px,transparent_0)]"></div>
-    </div>
-
-    <main class="wrap py-10">
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>

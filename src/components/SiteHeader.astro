@@ -1,0 +1,99 @@
+---
+import M from './M.astro';
+import ModeToggle from './ModeToggle.astro';
+import { nav } from '../data/copy';
+import { profile } from '../data/profile';
+---
+
+<header class="wrap head">
+  <a class="brand" href="/">
+    <span class="brand-name"><M k="brand" /></span>
+    <span class="hand brand-by" data-farm>by Taylan Kutbay</span>
+  </a>
+  <div class="head-right">
+    <nav aria-label="Main">
+      {
+        nav.map((item) =>
+          item.farm && item.office ? (
+            <a href={item.href}>
+              <span data-farm>{item.farm}</span>
+              <span data-office>{item.office}</span>
+            </a>
+          ) : item.farm ? (
+            <a href={item.href} data-farm>
+              {item.farm}
+            </a>
+          ) : (
+            <a href={item.href} data-office>
+              {item.office}
+            </a>
+          ),
+        )
+      }
+      <a class="cv" href={profile.cv}>Résumé</a>
+    </nav>
+    <ModeToggle />
+  </div>
+</header>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    padding-block: 18px;
+  }
+
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .brand-by {
+    font-size: 22px;
+    color: var(--red-text);
+  }
+
+  .head-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  nav a.cv {
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) {
+    nav a:hover {
+      text-decoration: underline;
+    }
+  }
+</style>

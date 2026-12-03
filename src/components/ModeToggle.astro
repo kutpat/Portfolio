@@ -1,0 +1,66 @@
+<div class="toggle" role="group" aria-label="Site mode">
+  <button type="button" data-set-mode="farm" aria-pressed="true">Farm</button>
+  <button type="button" data-set-mode="office" aria-pressed="false">Office</button>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-mode]');
+
+  const sync = () =>
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === root.dataset.mode)));
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const mode = b.dataset.setMode === 'office' ? 'office' : 'farm';
+      root.dataset.mode = mode;
+      try {
+        localStorage.setItem('mode', mode);
+      } catch {}
+      // A ?mode= link would otherwise win again on the next reload
+      const url = new URL(location.href);
+      if (url.searchParams.has('mode')) {
+        url.searchParams.delete('mode');
+        history.replaceState(history.state, '', url);
+      }
+      sync();
+    }),
+  );
+
+  sync();
+</script>
+
+<style>
+  .toggle {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: var(--border);
+    border-radius: 999px;
+  }
+
+  button {
+    height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 600 14px var(--sans);
+    cursor: pointer;
+  }
+
+  /* Visual state follows data-mode, so it is right before any script runs */
+  :global(html:not([data-mode='office'])) [data-set-mode='farm'],
+  :global(html[data-mode='office']) [data-set-mode='office'] {
+    background: var(--forest);
+    color: var(--parchment);
+  }
+
+  @media (hover: hover) {
+    :global(html:not([data-mode='office'])) [data-set-mode='office']:hover,
+    :global(html[data-mode='office']) [data-set-mode='farm']:hover {
+      background: var(--kraft);
+    }
+  }
+</style>
