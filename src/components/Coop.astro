@@ -8,18 +8,11 @@ const tilts = [-2, 1.5, -1, 2];
 const tapes = ['var(--harvest)', 'var(--sage)'];
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = words[flock.length] ?? flock.length;
-const more = words[flock.length - coopPreview.length] ?? flock.length - coopPreview.length;
 ---
 
 <section id="coop" class="wrap coop" aria-labelledby="coop-h" data-farm>
   <SectionHead id="coop-h" title="The Coop" note="the actual team">
     <div class="meet-wrap">
-      <span class="hand meet-note" aria-hidden="true">
-        {more} more inside
-        <svg width="34" height="22" viewBox="0 0 34 22">
-          <path d="M2 6 C12 2 22 4 28 14 M20 13 L28 15 L30 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-      </span>
       <span class="meet-door">
         <!-- A hen peeking over the button, as if over the coop wall -->
         <svg class="peek" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
@@ -52,33 +45,7 @@ const more = words[flock.length - coopPreview.length] ?? flock.length - coopPrev
   }
 
   .meet-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
     padding-top: 22px;
-  }
-
-  .meet-note {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 4px;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--red-text);
-    transform: rotate(-3deg);
-  }
-
-  /* Narrow screens: the note follows the button, so it never runs into the hen */
-  @media (max-width: 640px) {
-    .meet-note {
-      order: 2;
-      font-size: 20px;
-    }
-
-    .meet-note svg {
-      display: none;
-    }
   }
 
   .meet-door {
