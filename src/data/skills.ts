@@ -14,7 +14,7 @@ export const toolGroups: { name: string; tools: string[]; farmOnly?: boolean }[]
   { name: 'Infrastructure', tools: ['Docker', 'Linux', 'Git', 'Grafana'] },
   {
     name: 'Gardening',
-    tools: ['Spade', 'Rake', 'Hoe', 'Pruning shears', 'Watering can', 'Hose', 'Wheelbarrow'],
+    tools: ['Spade', 'Rake', 'Hoe', 'Pruning shears', 'Wheelbarrow'],
     farmOnly: true,
   },
 ];
