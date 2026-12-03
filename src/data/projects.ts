@@ -64,7 +64,8 @@ export const featured: SeedPacket[] = [
 
 export type SmallProject = {
   name: string;
-  meta: string;
+  year: string;
+  tech: string;
   text: string;
   repo?: string;
   // A file in public/. The link shows up once the file exists.
@@ -75,66 +76,77 @@ export type SmallProject = {
 export const more: SmallProject[] = [
   {
     name: 'SemRich',
-    meta: "2026 · Bachelor's thesis",
+    year: '2026',
+    tech: "Bachelor's thesis",
     text: 'Evaluating Semantic Enrichment, backed by an interview study. RWTH Aachen.',
     pdf: { label: 'Read the thesis (PDF)', href: '/semrich-thesis.pdf' },
   },
   {
     name: 'Axion Transparency Log',
-    meta: '2026 · Python',
+    year: '2026',
+    tech: 'Python',
     text: "Public log of Axion's trading signals: signal ids, record hashes and their anchors.",
     repo: 'https://github.com/kutpat/axion-transparency',
   },
   {
     name: 'Market Stream Gateway',
-    meta: '2026 · Rust',
+    year: '2026',
+    tech: 'Rust',
     text: 'Fast, robust crypto futures market streams that feed Axion.',
     repo: 'https://github.com/kutpat/market-stream-gateway',
   },
   {
     name: 'Pulsewatch',
-    meta: '2026 · Rust, Tokio, Axum, SQLx',
+    year: '2026',
+    tech: 'Rust, Tokio, Axum, SQLx',
     text: 'Asynchronous uptime monitoring for websites and APIs.',
     repo: 'https://github.com/kutpat/pulsewatch',
   },
   {
     name: 'Temporal Fusion Transformer',
-    meta: '2025 · Python, PyTorch',
+    year: '2025',
+    tech: 'Python, PyTorch',
     text: 'Multi-horizon market regime classification with walk-forward validation.',
     repo: 'https://github.com/kutpat/TFT_Crypto_Trading_Model',
   },
   {
     name: 'SabrBot',
-    meta: '2024 to now · Python, asyncio',
+    year: '2024 to now',
+    tech: 'Python, asyncio',
     text: 'Event-driven Bybit trading framework with pluggable strategies.',
     repo: 'https://github.com/kutpat/SabrBotV3',
   },
   {
     name: 'Event Logging & Process Mining',
-    meta: '2025 · Python, Celonis',
+    year: '2025',
+    tech: 'Python, Celonis',
     text: 'Event schemas for Axion operations, exported for process mining.',
   },
   {
     name: 'Bird vs. Drone SNN',
-    meta: '2025 · SNN, optimization',
+    year: '2025',
+    tech: 'SNN, optimization',
     text: 'Spiking neural network with ant colony optimization.',
     repo: 'https://github.com/kutpat/Bird_vs_Drone_AML',
   },
   {
     name: 'Signal Classificator',
-    meta: '2025 · Python, OpenAI API',
+    year: '2025',
+    tech: 'Python, OpenAI API',
     text: 'Structured trading signals from free-text analyst messages.',
     repo: 'https://github.com/kutpat/signal-classification',
   },
   {
     name: 'Multi-Agent Sokoban',
-    meta: '2025 · Multi-agent systems',
+    year: '2025',
+    tech: 'Multi-agent systems',
     text: 'Cooperative agents with distributed decision-making.',
     repo: 'https://github.com/kutpat/sokoban-dmas-project',
   },
   {
     name: 'BLL Classroom Helpers',
-    meta: '2022/23 · Python, Tkinter',
+    year: '2022/23',
+    tech: 'Python, Tkinter',
     text: 'Desktop tools for teachers, with a seat-plan generator.',
     repo: 'https://github.com/kutpat/BLL',
   },

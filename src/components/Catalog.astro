@@ -1,0 +1,163 @@
+---
+// "More from the fields": one printed seed-catalog sheet instead of a grid of cards
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { SmallProject } from '../data/projects';
+
+interface Props {
+  projects: SmallProject[];
+  // Numbering continues after the big seed packets
+  startAt: number;
+}
+
+const { projects, startAt } = Astro.props;
+// A PDF link appears once the file is in public/
+const pdfReady = (href: string) => existsSync(join(process.cwd(), 'public', href));
+---
+
+<div class="sheet">
+  <div class="top label">
+    <span><span data-farm>The Code Farm Seed Co. · Catalog</span><span data-office>Project list</span></span>
+    <span><span data-farm>{projects.length} varieties</span><span data-office>{projects.length} projects</span></span>
+  </div>
+  <ol>
+    {
+      projects.map((p, i) => (
+        <li>
+          <span class="no">No. {String(startAt + i).padStart(2, '0')}</span>
+          <div class="body">
+            <h4>{p.name}</h4>
+            <p class="text">{p.text}</p>
+            <p class="tech">{p.tech}</p>
+          </div>
+          <div class="side">
+            <span class="hand year">{p.year}</span>
+            {p.repo ? (
+              <a href={p.repo}>Repo</a>
+            ) : p.pdf ? (
+              pdfReady(p.pdf.href) ? (
+                <a href={p.pdf.href}>Thesis (PDF)</a>
+              ) : (
+                <span class="muted">[Thesis PDF]</span>
+              )
+            ) : (
+              <span class="muted">Private repo</span>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .sheet {
+    background: var(--parchment);
+    border: var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 9px 18px;
+    background: var(--kraft);
+    border-bottom: var(--border);
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  ol {
+    margin: 0;
+    padding: 4px clamp(16px, 2.4vw, 28px) 12px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+    column-gap: 48px;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    gap: 2px 14px;
+    padding: 16px 0;
+    border-bottom: 1.5px dashed var(--rule);
+  }
+
+  .no {
+    padding-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .text {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .tech {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .year {
+    font-size: 21px;
+    line-height: 1.1;
+    color: var(--red-text);
+    white-space: nowrap;
+  }
+
+  .side a,
+  .muted {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .side a {
+    font-weight: 600;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  /* Phones: year and link move under the text */
+  @media (max-width: 560px) {
+    li {
+      grid-template-columns: 44px 1fr;
+    }
+
+    .side {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 16px;
+      text-align: left;
+    }
+  }
+</style>

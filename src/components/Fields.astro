@@ -2,7 +2,7 @@
 import M from './M.astro';
 import SectionHead from './SectionHead.astro';
 import SeedPacket from './SeedPacket.astro';
-import ProjectCard from './ProjectCard.astro';
+import Catalog from './Catalog.astro';
 import { featured, more } from '../data/projects';
 ---
 
@@ -12,10 +12,11 @@ import { featured, more } from '../data/projects';
     <div class="packets">
       {featured.map((p, i) => <SeedPacket packet={p} no={i + 1} />)}
     </div>
-    <h3 class="more"><M k="more" /></h3>
-    <div class="cards">
-      {more.map((p) => <ProjectCard project={p} />)}
+    <div class="more-head">
+      <h3><M k="more" /></h3>
+      <span class="hand note" data-farm>the full seed catalog</span>
     </div>
+    <Catalog projects={more} startAt={featured.length + 1} />
   </div>
 </section>
 
@@ -36,15 +37,23 @@ import { featured, more } from '../data/projects';
     gap: 32px;
   }
 
-  .more {
-    margin: 56px 0 0;
+  .more-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 64px 0 22px;
+  }
+
+  .more-head h3 {
+    margin: 0;
     font-size: 28px;
   }
 
-  .cards {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-    gap: 18px;
+  .note {
+    display: inline-block;
+    font-size: 24px;
+    color: var(--red-text);
+    transform: rotate(-2deg);
   }
 </style>
