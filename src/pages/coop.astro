@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Polaroid from '../components/Polaroid.astro';
 import Photo from '../components/Photo.astro';
+import Clip from '../components/Clip.astro';
 import { flock, alumni, hatchery, hatcheryText, hallText } from '../data/chickens';
 
 const tilts = [-2, 1.5, -1, 2, -1.5, 1];
@@ -41,7 +42,11 @@ const hens = flock.length - roosters;
         hatchery.map((h, i) => (
           <li style={`--tilt: ${tilts[i % tilts.length] * 0.8}deg`}>
             <figure>
-              <Photo group="hatchery" slug={h.slug} alt={h.caption} label={h.caption} widths={[300, 600]} sizes="(min-width: 900px) 240px, 45vw" />
+              {h.video ? (
+                <Clip name={h.video} label={h.caption} />
+              ) : (
+                <Photo group="hatchery" slug={h.slug!} alt={h.caption} label={h.caption} widths={[300, 600]} sizes="(min-width: 900px) 300px, 45vw" />
+              )}
               <figcaption class="hand">{h.caption}</figcaption>
             </figure>
           </li>
@@ -110,16 +115,40 @@ const hens = flock.length - roosters;
     text-wrap: pretty;
   }
 
+  /* One column on phones, two on tablets (an odd last polaroid sits centered), three on desktops */
   .grid {
     margin-top: 56px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px 36px;
   }
 
   .grid.alumni {
     margin-top: 48px;
-    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  }
+
+  @media (min-width: 560px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - 36px) / 2);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid > :global(:last-child:nth-child(odd)) {
+      grid-column: auto;
+      justify-self: stretch;
+      width: auto;
+    }
   }
 
   /* The hatch as a row of small snapshots, left to right in time */
@@ -128,8 +157,15 @@ const hens = flock.length - roosters;
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 20px;
+  }
+
+  @media (min-width: 760px) {
+    .story {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 36px 28px;
+    }
   }
 
   .story li {

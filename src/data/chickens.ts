@@ -6,6 +6,8 @@ export type Chicken = {
   title?: string;
   since: string;
   note?: string;
+  // A loop in public/clips instead of a photo
+  video?: string;
 };
 
 export const flock: Chicken[] = [
@@ -39,20 +41,33 @@ export const coopPreview = ['heribert', 'sisi', 'victoria', 'marans'].map((s) =>
 // Hall of Hens: former flock. Never say why they left.
 export const alumni: Chicken[] = [
   { slug: 'ronaldo', name: 'Ronaldo', breed: 'Orpington rooster', since: 'First to hatch, May 2026' },
+  { slug: 'brothers', name: "Heribert's brothers", breed: 'Orpington roosters', since: 'Hatched May 2026' },
   { slug: 't-bag', name: 'T-bag', breed: 'Sussex hen', since: 'Founding flock, 2024' },
   { slug: 'rotbart', name: 'Rotbart', breed: 'Bovan hen', since: 'Founding flock, 2024' },
-  { slug: 'brothers', name: "Heribert's brothers", breed: 'Orpington roosters', since: 'Hatched May 2026' },
-];
+  { slug: 'other-bovan', breed: 'Bovan hen', since: 'Founding flock, 2024' },
+  {
+    slug: 'sussex-run',
+    name: 'The Sussex pair',
+    breed: 'Sussex hens',
+    since: 'Founding flock, July 2025',
+    note: 'T-bag and the other Sussex.',
+    video: 'sussex-run',
+  },
+]
 
 // The founding flock of 2024 was five hens: Sisi, Rotbart, T-bag, one more Sussex and one more Bovan.
 // The hatch of May 2026: seven chicks, five roosters (Heribert, Ronaldo, three more) and two hens.
-export const hatchery = [
+// Photos from photos/hatchery/<slug>, loops from public/clips/<video>
+export const hatchery: { slug?: string; video?: string; caption: string }[] = [
   { slug: '1-candling', caption: 'Candling the eggs' },
-  { slug: '2-hatched', caption: 'May 2026: just hatched' },
+  { video: 'hatch-first', caption: 'May 8: Ronaldo, first out' },
+  { video: 'hatch-fluffy', caption: 'A few hours later' },
+  { video: 'hatch-others', caption: 'Then the others' },
   { slug: '3-brooder', caption: 'May 10: in the brooder' },
-  { slug: '4-july', caption: 'July: out on the lawn' },
+  { video: 'june-lawn', caption: 'June: garden time' },
+  { slug: '4-july', caption: 'July: getting big' },
   { slug: '5-september', caption: 'September: all grown up' },
-];
+]
 
 export const hatcheryText =
   'May 2026: seven Orpington chicks hatched on the farm, Ronaldo first. Five roosters, two hens. Three stayed: Heribert and two hens from the same hatch.';
