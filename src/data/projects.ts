@@ -53,7 +53,7 @@ export const featured: SeedPacket[] = [
       { label: 'notes', value: 'Python (discord.py), TypeScript, Next.js, Go, Rust' },
       { label: 'soil', value: 'PostgreSQL, MongoDB, Redis, Docker, Prometheus, Loki' },
     ],
-    text: 'Discord bots, subscriptions and payments, moderation and ticketing, analyst tracking, signal processing and event logging.',
+    text: 'Discord bots, subscriptions and payments, moderation and ticketing, analyst tracking, signal processing and event logging. I built and maintain the entire tech stack and designed it to scale.',
     links: [{ label: 'axioncrypto.net', href: 'https://axioncrypto.net' }],
   },
   {

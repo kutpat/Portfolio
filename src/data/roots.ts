@@ -27,7 +27,7 @@ export const work: RootEntry[] = [
     title: 'Co-Founder & CTO',
     org: 'Axion Crypto',
     href: 'https://axioncrypto.net',
-    text: 'Bots, payments, moderation, ticketing, signal processing and automation for a community of 100,000+ members.',
+    text: 'Built and maintain the entire tech stack: bots, payments, moderation, ticketing, signal processing and automation for a community of 100,000+ members.',
   },
 ];
 
