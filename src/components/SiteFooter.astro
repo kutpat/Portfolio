@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../utils/links';
 import M from './M.astro';
 import { profile } from '../data/profile';
 
@@ -11,11 +12,11 @@ const year = new Date().getFullYear();
       <h2><M k="gateHead" /></h2>
       <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div class="links">
-        <a href={profile.links.github}>GitHub</a>
-        {profile.links.linkedin && <a href={profile.links.linkedin}>LinkedIn</a>}
-        <a href={profile.links.heimfix}>Heimfix</a>
-        <a href={profile.links.axion}>Axion</a>
-        <a href={profile.cv}>Résumé</a>
+        <a href={profile.links.github} {...newTab(profile.links.github)}>GitHub</a>
+        {profile.links.linkedin && <a href={profile.links.linkedin} {...newTab(profile.links.linkedin)}>LinkedIn</a>}
+        <a href={profile.links.heimfix} {...newTab(profile.links.heimfix)}>Heimfix</a>
+        <a href={profile.links.axion} {...newTab(profile.links.axion)}>Axion</a>
+        <a href={profile.cv} {...newTab(profile.cv)}>Résumé</a>
       </div>
     </div>
     <svg data-farm width="220" height="120" viewBox="0 0 220 120" aria-hidden="true">

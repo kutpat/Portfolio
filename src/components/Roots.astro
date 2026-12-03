@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../utils/links';
 import SectionHead from './SectionHead.astro';
 import { work, education, type RootEntry } from '../data/roots';
 
@@ -37,7 +38,7 @@ const columns: { title: string; entries: RootEntry[] }[] = [
                   <p class="hand when">{e.when}</p>
                   <div>
                     <h4>{e.title}</h4>
-                    <p class="org">{e.href ? <a href={e.href}>{e.org}</a> : e.org}</p>
+                    <p class="org">{e.href ? <a href={e.href} {...newTab(e.href)}>{e.org}</a> : e.org}</p>
                     <p class="text">{e.text}</p>
                     {e.extra && (
                       <ul class="extra">

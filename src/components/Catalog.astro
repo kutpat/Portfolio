@@ -1,5 +1,6 @@
 ---
 // "More from the fields": one printed seed-catalog sheet instead of a grid of cards
+import { newTab } from '../utils/links';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SmallProject } from '../data/projects';
@@ -33,10 +34,10 @@ const pdfReady = (href: string) => existsSync(join(process.cwd(), 'public', href
           <div class="side">
             <span class="hand year">{p.year}</span>
             {p.repo ? (
-              <a href={p.repo}>Repo</a>
+              <a href={p.repo} {...newTab(p.repo)}>Repo</a>
             ) : p.pdf ? (
               pdfReady(p.pdf.href) ? (
-                <a href={p.pdf.href}>Thesis (PDF)</a>
+                <a href={p.pdf.href} {...newTab(p.pdf.href)}>Thesis (PDF)</a>
               ) : (
                 <span class="muted">[Thesis PDF]</span>
               )

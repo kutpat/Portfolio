@@ -1,4 +1,5 @@
 ---
+import { newTab } from '../utils/links';
 import M from './M.astro';
 import ModeToggle from './ModeToggle.astro';
 import { nav } from '../data/copy';
@@ -29,7 +30,7 @@ import { profile } from '../data/profile';
         ),
       )
     }
-    <a class="cv" href={profile.cv}>Résumé</a>
+    <a class="cv" href={profile.cv} {...newTab(profile.cv)}>Résumé</a>
   </nav>
   <div class="toggle">
     <ModeToggle />
