@@ -31,8 +31,14 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : unde
     {noindex && <meta name="robots" content="noindex" />}
     {pageUrl && !noindex && <link rel="canonical" href={pageUrl} />}
     <meta name="theme-color" content="#F5F0E1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Code Farm" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
 
     <!-- Farm or office mode, set before the first paint. ?mode=office links win and are remembered. -->
     <script is:inline>
