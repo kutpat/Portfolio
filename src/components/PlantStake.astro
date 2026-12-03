@@ -33,21 +33,22 @@ const { k, name, role, tilt, post } = Astro.props;
   .sign {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    padding: 10px 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 10px;
     background: var(--kraft);
     border: var(--border);
     border-radius: 4px;
   }
 
   .name {
-    font-size: clamp(22px, 6.4vw, 28px);
+    font-size: 26px;
     line-height: 1;
   }
 
   .role {
-    font-size: 13px;
-    line-height: 1.3;
+    font-size: 12.5px;
+    line-height: 1.25;
   }
 
   .post {
@@ -60,13 +61,27 @@ const { k, name, role, tilt, post } = Astro.props;
     clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
   }
 
+  /* Phones: four signs share one row, so they get smaller */
   @media (max-width: 480px) {
     .sign {
-      padding: 8px 9px;
+      padding: 6px 6px 7px;
+    }
+
+    .label {
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .name {
+      font-size: 19px;
     }
 
     .role {
-      font-size: 12px;
+      font-size: 10.5px;
+    }
+
+    .post {
+      width: 11px;
     }
   }
 </style>

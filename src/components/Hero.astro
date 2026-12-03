@@ -20,10 +20,13 @@ import { profile } from '../data/profile';
       <a class="btn btn-primary" href="#fields"><M k="cta" /></a>
       <a class="btn" href={profile.cv}>Résumé (PDF)</a>
     </div>
-    <div class="stakes" role="list" aria-label="Currently">
-      <div role="listitem"><PlantStake k="stakeVenture" name="Heimfix" role="Founder & CEO" tilt={-2} post={34} /></div>
-      <div role="listitem"><PlantStake k="stakeJob" name="ilert" role="AI SRE Engineer" tilt={1.5} post={26} /></div>
-      <div role="listitem"><PlantStake k="stakeStudies" name="RWTH Aachen" role="M.Sc. Computer Science" tilt={-1} post={38} /></div>
+    <div class="plot">
+      <div class="stakes" role="list" aria-label="Currently">
+        <div class="cell" role="listitem"><PlantStake k="stakeVenture" name="Heimfix" role="Founder & CEO" tilt={-2} post={34} /></div>
+        <div class="cell" role="listitem"><PlantStake k="stakeCommunity" name="Axion" role="Co-Founder & CTO" tilt={1} post={28} /></div>
+        <div class="cell" role="listitem"><PlantStake k="stakeJob" name="ilert" role="AI SRE Engineer" tilt={1.5} post={26} /></div>
+        <div class="cell" role="listitem"><PlantStake k="stakeStudies" name="RWTH Aachen" role="M.Sc. Computer Science" tilt={-1} post={36} /></div>
+      </div>
     </div>
   </div>
 
@@ -45,7 +48,7 @@ import { profile } from '../data/profile';
   }
 
   .intro {
-    flex: 1 1 420px;
+    flex: 1 1 540px;
     min-width: 0;
   }
 
@@ -88,36 +91,43 @@ import { profile } from '../data/profile';
     gap: 12px;
   }
 
-  /* Three stakes planted in one strip of ground, on every screen size */
-  .stakes {
-    position: relative;
+  /* Four stakes in one row, each cell carrying its own piece of ground */
+  .plot {
     margin-top: 40px;
-    padding-inline: 4px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 150px));
-    align-items: end;
-    gap: 14px;
-    max-width: 500px;
   }
 
-  .stakes::after {
+  .stakes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 170px));
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-inline: 5px;
+  }
+
+  .cell::after {
     content: '';
     position: absolute;
     z-index: 1;
-    left: -8px;
-    right: -8px;
+    left: 0;
+    right: 0;
     bottom: -4px;
     height: 12px;
     background: var(--parchment);
     border-top: 2px solid var(--ink);
   }
 
-  .stakes::before {
+  .cell::before {
     content: '';
     position: absolute;
     z-index: 2;
-    left: -8px;
-    right: -8px;
+    left: 0;
+    right: 0;
     bottom: 8px;
     height: 10px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='10'%3E%3Cpath d='M10 10 L13 2 L15 10 M17 10 L19 4 M47 10 L50 3 L52 10 M54 10 L57 5' fill='none' stroke='%238A9A6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")

@@ -14,6 +14,7 @@ export const copy = {
   },
   cta: { farm: 'Take the tour', office: 'See projects' },
   stakeVenture: { farm: 'Venture', office: 'Company' },
+  stakeCommunity: { farm: 'Community', office: 'Company' },
   stakeJob: { farm: 'Day job', office: 'Role' },
   stakeStudies: { farm: 'Studies', office: 'Studies' },
 
