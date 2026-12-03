@@ -44,6 +44,24 @@ const { packet: p, no } = Astro.props;
       }
     </dl>
     <p class="text">{p.text}</p>
+    {
+      p.feature && (
+        <a class="feature" href={p.feature.href} {...newTab(p.feature.href)} style={`--accent: ${p.color}`}>
+          <span class="feature-words">
+            <span class="label feature-label">
+              <M k="featureLabel" />
+            </span>
+            <span class="feature-title">{p.feature.title}</span>
+            <span class="feature-source">{p.feature.source}</span>
+          </span>
+          <span class="go" aria-hidden="true">
+            <svg viewBox="0 0 12 12">
+              <path d="M2 6 H10 M6.5 2.5 L10 6 L6.5 9.5" />
+            </svg>
+          </span>
+        </a>
+      )
+    }
     <div class="links">
       {p.links.map((l) => <a href={l.href} {...newTab(l.href)}>{l.label}</a>)}
     </div>
@@ -195,6 +213,79 @@ const { packet: p, no } = Astro.props;
     margin: 12px 0 0;
     font-size: 15px;
     text-wrap: pretty;
+  }
+
+  /* A worth-a-click box inside the packet, tinted with the packet's color */
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px 12px 12px 14px;
+    color: var(--ink);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--accent) 32%, var(--parchment));
+    border: var(--border);
+    border-radius: 6px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .feature-words {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .feature-label {
+    color: var(--ink);
+  }
+
+  .feature-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .feature-source {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    background: var(--forest);
+    border-radius: 50%;
+  }
+
+  .go svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: var(--parchment);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (hover: hover) {
+    .feature:hover {
+      color: var(--ink);
+      translate: -2px -2px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .feature {
+      transition: translate 0.15s, box-shadow 0.15s;
+    }
   }
 
   .links {

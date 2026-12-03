@@ -13,6 +13,8 @@ export type SeedPacket = {
   image: { src: ImageMetadata; alt: string; fit?: 'cover' | 'contain' };
   facts: { label: CopyKey; value: string }[];
   text: string;
+  // Something worth a click, shown as its own box under the text
+  feature?: { title: string; source: string; href: string };
   links: { label: string; href: string }[];
 };
 
@@ -68,10 +70,12 @@ export const featured: SeedPacket[] = [
       { label: 'notes', value: 'TypeScript, Rust, Java · MCP, RAG, LLM evals' },
     ],
     text: 'AI agents that help engineers investigate real production incidents: root cause investigation, conversational investigation, incident summaries and postmortems.',
-    links: [
-      { label: 'My AI SRE walkthrough', href: 'https://www.ilert.com/blog/ai-sre-root-cause-analysis-walkthrough' },
-      { label: 'ilert.com', href: 'https://www.ilert.com' },
-    ],
+    feature: {
+      title: 'A walkthrough of a root cause analysis with ilert AI SRE',
+      source: 'My article on the ilert blog',
+      href: 'https://www.ilert.com/blog/ai-sre-root-cause-analysis-walkthrough',
+    },
+    links: [{ label: 'ilert.com', href: 'https://www.ilert.com' }],
   },
 ];
 

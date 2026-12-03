@@ -27,6 +27,7 @@ export const copy = {
   yield: { farm: 'Yield', office: 'Scale' },
   notes: { farm: 'Planting notes', office: 'Stack' },
   soil: { farm: 'Soil', office: 'Data & infra' },
+  featureLabel: { farm: 'Field report', office: 'Demo' },
   more: { farm: 'More from the fields', office: 'More projects' },
 
   roots: { farm: 'The Roots', office: 'Experience & Education' },
