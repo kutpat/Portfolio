@@ -18,13 +18,12 @@ const meta = c.name ? `${c.breed} · ${lower(c.since)}` : c.since;
 
 <figure style={`transform: rotate(${tilt}deg)`}>
   <span class="tape" style={`background: ${tape}; transform: rotate(${-tilt * 1.5}deg)`} aria-hidden="true"></span>
-  <Photo group="chickens" slug={c.slug} alt={`${name}, ${c.breed}`} label={name} sizes={sizes} />
+  <Photo group="chickens" slug={c.slug} alt={c.name ? `${c.name}, ${c.breed}` : c.breed} label={name} sizes={sizes} />
   <figcaption>
     <span class="hand name">{name}</span>
     {c.title && <span class="title">{c.title}</span>}
     <span class="meta">{meta}</span>
     {c.note && <span class="meta">{c.note}</span>}
-    <slot />
   </figcaption>
 </figure>
 

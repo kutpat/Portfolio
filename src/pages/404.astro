@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import M from '../components/M.astro';
+---
+
+<BaseLayout title="Lost in the fields - Taylan Kutbay" noindex>
+  <section class="wrap lost" aria-labelledby="lost-h">
+    <svg data-farm width="180" height="150" viewBox="0 0 140 120" aria-hidden="true">
+      <path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#DDA15E" transform="translate(4 4)"></path>
+      <path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#F5F0E1" stroke="#292923" stroke-width="2.6" stroke-linejoin="round"></path>
+      <path d="M27 27 C27 19 32 17 34 23 C35 15 41 14 42 22 C44 16 50 18 47 27" fill="#BC4749" stroke="#292923" stroke-width="2.6" stroke-linejoin="round"></path>
+      <path d="M22 36 L12 39 L22 42 M56 90 L54 106 M74 89 L76 106 M48 110 H60 M70 110 H82" fill="none" stroke="#292923" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="35" cy="34" r="2.4" fill="#292923"></circle>
+      <path d="M118 14 C118 6 130 6 130 14 C130 20 124 20 124 26 M124 33 V34" fill="none" stroke="#A23B3D" stroke-width="3" stroke-linecap="round"></path>
+    </svg>
+    <h1 id="lost-h"><M k="lostTitle" /></h1>
+    <p><M k="lostText" /></p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/">Back to the start</a>
+      <a class="btn" href="/#fields"><M k="fields" /></a>
+      <a class="btn" href="/#gate"><M k="gate" /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    padding-block: 48px 120px;
+  }
+
+  h1 {
+    margin: 24px 0 0;
+    font-size: clamp(46px, 5.4vw, 76px);
+    line-height: 1.02;
+  }
+
+  p {
+    margin: 16px 0 0;
+    font-size: 18px;
+  }
+
+  .ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

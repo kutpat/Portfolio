@@ -33,6 +33,12 @@ export const copy = {
   gate: { farm: 'Farm Gate', office: 'Contact' },
   gateHead: { farm: 'Knock on the barn door.', office: 'Contact' },
   footer: { farm: 'Grown in Cologne · Office mode has the short version', office: 'Farm mode has the full tour' },
+
+  lostTitle: { farm: 'Lost in the fields.', office: 'Page not found.' },
+  lostText: {
+    farm: "This path doesn't lead anywhere. Heribert checked.",
+    office: "The page you're looking for doesn't exist.",
+  },
 } satisfies Record<string, ModeString>;
 
 export type CopyKey = keyof typeof copy;

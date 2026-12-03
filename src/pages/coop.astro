@@ -1,0 +1,93 @@
+---
+// Always farm style: whoever opens /coop/ came for the chickens
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Polaroid from '../components/Polaroid.astro';
+import CoopNotes from '../components/CoopNotes.astro';
+import { flock } from '../data/chickens';
+
+const tilts = [-2, 1.5, -1, 2, -1.5, 1];
+const tapes = ['var(--harvest)', 'var(--sage)', 'var(--clay)'];
+const roosters = flock.filter((c) => c.breed.endsWith('rooster')).length;
+const hens = flock.length - roosters;
+---
+
+<BaseLayout
+  title="The Coop - Taylan Kutbay"
+  description={`Meet the flock on Taylan Kutbay's farm: ${flock.length} chickens, the hatchery and the Hall of Hens.`}
+>
+  <section class="wrap coop" aria-labelledby="coop-h">
+    <div class="head">
+      <h1 id="coop-h">The Coop</h1>
+      <span class="hand note">the whole team</span>
+    </div>
+    <p class="intro">
+      {flock.length} chickens: {roosters} rooster{roosters === 1 ? '' : 's'} and {hens} hens. Some hatched here, some
+      joined later, and Sisi has been around since the start.
+    </p>
+
+    <div class="grid">
+      {flock.map((c, i) => <Polaroid chicken={c} tilt={tilts[i % tilts.length]} tape={tapes[i % tapes.length]} sizes="(min-width: 900px) 400px, 100vw" />)}
+    </div>
+
+    <div class="notes">
+      <CoopNotes />
+    </div>
+
+    <p class="back"><a href="/">Back to the farm</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .coop {
+    padding-block: 24px 96px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(46px, 5.4vw, 76px);
+    line-height: 1.02;
+  }
+
+  .note {
+    display: inline-block;
+    font-size: 30px;
+    color: var(--red-text);
+    transform: rotate(-2deg);
+  }
+
+  .intro {
+    margin: 18px 0 0;
+    max-width: 560px;
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+
+  .grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 48px 36px;
+  }
+
+  .notes {
+    margin-top: 64px;
+  }
+
+  .back {
+    margin: 40px 0 0;
+    font-weight: 600;
+  }
+
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
