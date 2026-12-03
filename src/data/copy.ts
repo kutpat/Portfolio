@@ -46,12 +46,11 @@ export const copy = {
 
 export type CopyKey = keyof typeof copy;
 
-// Header navigation. A null label hides the link in that mode.
+// Header navigation: four links per mode at most. A null label hides the link in that mode.
 export const nav: { href: string; farm: string | null; office: string | null }[] = [
   { href: '/#fields', farm: 'The Fields', office: 'Projects' },
   { href: '/#roots', farm: 'The Roots', office: 'Experience' },
   { href: '/#shed', farm: null, office: 'Skills' },
   { href: '/#coop', farm: 'The Coop', office: null },
-  { href: '/#almanac', farm: 'The Almanac', office: 'Milestones' },
   { href: '/#gate', farm: 'Farm Gate', office: 'Contact' },
 ];
