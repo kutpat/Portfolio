@@ -151,6 +151,28 @@ let n = 0;
     transform: rotate(var(--tilt));
   }
 
+  /* Smaller jars on phones, so a shelf holds three or four */
+  @media (max-width: 560px) {
+    li {
+      padding: 12px 3px 16px;
+    }
+
+    .lid {
+      width: calc(100% - 12px);
+      height: 10px;
+    }
+
+    .glass {
+      min-width: 0;
+      padding: calc(14px + var(--extra) / 2) 5px 10px;
+    }
+
+    .tag {
+      padding: 2px 5px;
+      font-size: 12.5px;
+    }
+  }
+
   .plain {
     margin: 32px 0 0;
     display: grid;
