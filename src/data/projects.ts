@@ -68,7 +68,10 @@ export const featured: SeedPacket[] = [
       { label: 'notes', value: 'TypeScript, Rust, Java · MCP, RAG, LLM evals' },
     ],
     text: 'AI agents that help engineers investigate real production incidents: root cause investigation, conversational investigation, incident summaries and postmortems.',
-    links: [{ label: 'ilert.com', href: 'https://www.ilert.com' }],
+    links: [
+      { label: 'My AI SRE walkthrough', href: 'https://www.ilert.com/blog/ai-sre-root-cause-analysis-walkthrough' },
+      { label: 'ilert.com', href: 'https://www.ilert.com' },
+    ],
   },
 ];
 
