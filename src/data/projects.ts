@@ -34,7 +34,7 @@ export const featured: SeedPacket[] = [
       { label: 'region', value: 'Cologne & Leverkusen' },
       { label: 'notes', value: 'TypeScript, React, NestJS, PostgreSQL, Prisma, Docker, monorepo' },
     ],
-    text: 'Customers post a job, compare offers and manage the work. I built the technical foundation and run the company.',
+    text: 'Customers post a job, compare offers and manage the work. I built the entire tech stack and run the company.',
     links: [
       { label: 'heimfix.com', href: 'https://heimfix.com' },
       { label: 'Open the app', href: 'https://app.heimfix.com' },

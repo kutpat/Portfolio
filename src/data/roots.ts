@@ -20,7 +20,7 @@ export const work: RootEntry[] = [
     title: 'Founder & CEO',
     org: 'Heimfix',
     href: 'https://heimfix.com',
-    text: 'Marketplace for local tradespeople in Cologne and Leverkusen. Built the technical foundation, live since Nov 28, 2026.',
+    text: 'Marketplace for local tradespeople in Cologne and Leverkusen. Built the entire tech stack, live since Nov 28, 2026.',
   },
   {
     when: '2021 to now',
