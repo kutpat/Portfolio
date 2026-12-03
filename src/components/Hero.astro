@@ -26,9 +26,15 @@ const [leadBefore, leadAfter] = copy.lead.farm.split(phrase);
         >{leadBefore}<Tip id="free-range-note"
           >{phrase}<Fragment slot="note"
             ><span class="hand note-title">Like a free-range chicken, just as a computer scientist.</span><span class="note-body"
-              >Serious about the work, not so much about the website. Prefer the straight-faced version? Office mode is one
-              click away, here or in the top right.</span
-            ><button type="button" class="btn note-switch" data-switch-office>Switch to Office mode</button></Fragment
+              >Yes, this is a seriously unserious website about my career and my hobbies. For the boring version, switch to
+              Office mode in the top right.</span
+            ><span class="note-actions"
+              ><button type="button" class="btn btn-primary note-btn" data-heeya>Heeya!</button><button
+                type="button"
+                class="btn note-btn"
+                data-switch-office>Switch to Office mode</button
+              ></span
+            ></Fragment
           ></Tip
         >{leadAfter}</span
       ><span data-office>{copy.lead.office}</span>
@@ -45,6 +51,18 @@ const [leadBefore, leadAfter] = copy.lead.farm.split(phrase);
         <div class="cell" role="listitem"><PlantStake k="stakeStudies" name="RWTH Aachen" role="M.Sc. Computer Science" tilt={-1} post={36} /></div>
       </div>
     </div>
+  </div>
+
+  <!-- Easter egg: "Heeya!" in the free-range note sends a hen across the screen -->
+  <div class="hen-run" aria-hidden="true">
+    <span class="hand bawk">bawk!</span>
+    <svg class="hen" width="84" height="70" viewBox="0 0 140 116">
+      <path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#DDA15E" transform="translate(4 4)"></path>
+      <path d="M30 26 C40 22 48 30 47 42 C47 50 52 56 62 57 C76 58 88 50 96 38 C99 33 104 28 110 27 C114 38 113 54 106 66 C98 80 82 90 64 90 C46 90 33 80 30 66 C28 58 30 52 26 48 C21 44 20 30 30 26 Z" fill="#F5F0E1" stroke="#292923" stroke-width="3.4" stroke-linejoin="round"></path>
+      <path d="M27 27 C27 19 32 17 34 23 C35 15 41 14 42 22 C44 16 50 18 47 27" fill="#BC4749" stroke="#292923" stroke-width="3.4" stroke-linejoin="round"></path>
+      <path d="M22 36 L12 39 L22 42 M56 90 L52 108 M74 89 L78 108 M58 62 C68 70 82 70 92 60" fill="none" stroke="#292923" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="35" cy="34" r="3" fill="#292923"></circle>
+    </svg>
   </div>
 
   <div class="visual" data-farm>
@@ -115,13 +133,130 @@ const [leadBefore, leadAfter] = copy.lead.farm.split(phrase);
     line-height: 1.5;
   }
 
-  .note-switch {
+  .note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 14px;
+  }
+
+  .note-btn {
     min-height: 40px;
     padding: 0 16px;
     font-size: 14px;
-    background: var(--parchment);
     cursor: pointer;
+  }
+
+  .note-btn:not(.btn-primary) {
+    background: var(--parchment);
+  }
+
+  /* The easter egg hen: hops in from the right, says bawk, hops out on the left */
+  .hen-run {
+    position: fixed;
+    left: 0;
+    bottom: 14px;
+    z-index: 60;
+    display: none;
+    pointer-events: none;
+  }
+
+  .hen-run.go {
+    display: block;
+    animation: hen-cross 2.8s linear forwards;
+  }
+
+  .hen-run.go .hen {
+    animation: hen-hop 0.24s ease-in-out infinite alternate;
+  }
+
+  .bawk {
+    position: absolute;
+    left: -6px;
+    bottom: 74px;
+    padding: 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+    white-space: nowrap;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+    opacity: 0;
+  }
+
+  .hen-run.go .bawk {
+    animation: bawk 2.8s forwards;
+  }
+
+  @keyframes hen-cross {
+    from {
+      transform: translateX(100vw);
+    }
+
+    to {
+      transform: translateX(-140px);
+    }
+  }
+
+  @keyframes hen-hop {
+    from {
+      transform: translateY(0) rotate(-4deg);
+    }
+
+    to {
+      transform: translateY(-10px) rotate(3deg);
+    }
+  }
+
+  @keyframes bawk {
+    0%,
+    30% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    38%,
+    70% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    80%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* Reduced motion: no running, she just appears in the corner for a moment */
+  @keyframes hen-peek {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    15%,
+    85% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hen-run.go {
+      left: auto;
+      right: 20px;
+      animation: hen-peek 2.2s forwards;
+    }
+
+    .hen-run.go .hen {
+      animation: none;
+    }
+
+    .hen-run.go .bawk {
+      opacity: 1;
+      animation: none;
+    }
   }
 
   .ctas {
@@ -181,6 +316,23 @@ const [leadBefore, leadAfter] = copy.lead.farm.split(phrase);
     b.addEventListener('click', () => {
       b.closest<HTMLElement>('[popover]')?.hidePopover();
       document.querySelector<HTMLButtonElement>('button[data-set-mode="office"]')?.click();
+    }),
+  );
+
+  // "Heeya!" closes the note, stays on the farm and sends a hen across the screen
+  const hen = document.querySelector<HTMLElement>('.hen-run');
+  hen?.addEventListener('animationend', (e) => {
+    if (e.target === hen) hen.classList.remove('go');
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-heeya]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const note = b.closest<HTMLElement>('[popover]');
+      note?.hidePopover();
+      document.querySelector<HTMLElement>(`[popovertarget="${note?.id}"]`)?.focus();
+      if (!hen) return;
+      hen.classList.remove('go');
+      void hen.offsetWidth; // restart the run if she is already on her way
+      hen.classList.add('go');
     }),
   );
 </script>
