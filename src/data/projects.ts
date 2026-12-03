@@ -1,11 +1,16 @@
+import type { ImageMetadata } from 'astro';
 import type { CopyKey } from './copy';
+import heimfixPreview from '../assets/projects/heimfix.png';
+import axionLanding from '../assets/projects/axion.png';
+import ilertLogo from '../assets/projects/ilert-logo.png';
 
 export type SeedPacket = {
   slug: string;
   name: string;
   role: string;
   color: string;
-  art: 'house' | 'bot' | 'bell';
+  // Shown framed in the packet's colored band. contain: a logo, centered on white
+  image: { src: ImageMetadata; alt: string; fit?: 'cover' | 'contain' };
   facts: { label: CopyKey; value: string }[];
   text: string;
   links: { label: string; href: string }[];
@@ -18,7 +23,10 @@ export const featured: SeedPacket[] = [
     name: 'Heimfix',
     role: 'Founder & CEO',
     color: 'var(--harvest)',
-    art: 'house',
+    image: {
+      src: heimfixPreview,
+      alt: 'Heimfix link preview: "Angebote von Handwerkern aus deiner Nähe, mit Preis und Termin."',
+    },
     facts: [
       { label: 'variety', value: 'Marketplace for local tradespeople' },
       { label: 'sprouted', value: 'Live since Nov 28, 2026' },
@@ -36,7 +44,7 @@ export const featured: SeedPacket[] = [
     name: 'Axion Crypto',
     role: 'Co-Founder & CTO',
     color: 'var(--sage)',
-    art: 'bot',
+    image: { src: axionLanding, alt: 'The Axion landing page with its live performance desk' },
     facts: [
       { label: 'variety', value: 'Crypto trading community' },
       { label: 'sown', value: '2021, still active' },
@@ -51,7 +59,7 @@ export const featured: SeedPacket[] = [
     name: 'ilert',
     role: 'AI SRE Engineer',
     color: 'var(--clay)',
-    art: 'bell',
+    image: { src: ilertLogo, alt: 'ilert logo', fit: 'contain' },
     facts: [
       { label: 'variety', value: 'Day job · AI for incident response' },
       { label: 'sown', value: 'March 2026, Cologne' },
