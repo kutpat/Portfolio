@@ -6,12 +6,37 @@ import { coopPreview, flock } from '../data/chickens';
 
 const tilts = [-2, 1.5, -1, 2];
 const tapes = ['var(--harvest)', 'var(--sage)'];
-const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][flock.length] ?? flock.length;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const count = words[flock.length] ?? flock.length;
+const more = words[flock.length - coopPreview.length] ?? flock.length - coopPreview.length;
 ---
 
 <section id="coop" class="wrap coop" aria-labelledby="coop-h" data-farm>
   <SectionHead id="coop-h" title="The Coop" note="the actual team">
-    <a class="btn" href="/coop/">Meet all {count}</a>
+    <div class="meet-wrap">
+      <span class="hand meet-note" aria-hidden="true">
+        {more} more inside
+        <svg width="34" height="22" viewBox="0 0 34 22">
+          <path d="M2 6 C12 2 22 4 28 14 M20 13 L28 15 L30 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <span class="meet-door">
+        <!-- A hen peeking over the button, as if over the coop wall -->
+        <svg class="peek" width="44" height="40" viewBox="0 0 44 40" aria-hidden="true">
+          <path d="M13 13 C13 7 17 6 18 10 C19 4 24 4 24 9 C26 5 31 7 29 13" fill="#BC4749" stroke="#292923" stroke-width="2" stroke-linejoin="round"></path>
+          <ellipse cx="23" cy="27" rx="13" ry="14" fill="#F5F0E1" stroke="#292923" stroke-width="2.2"></ellipse>
+          <path d="M11 24 L3 27 L11 30 Z" fill="#DDA15E" stroke="#292923" stroke-width="1.8" stroke-linejoin="round"></path>
+          <path d="M12 30 C9 35 15 37 15 32" fill="#BC4749" stroke="#292923" stroke-width="1.6"></path>
+          <circle cx="17" cy="22" r="1.9" fill="#292923"></circle>
+        </svg>
+        <a class="btn btn-primary meet" href="/coop/">
+          Meet all {count}
+          <svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 6 H10 M6.5 2.5 L10 6 L6.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </span>
+    </div>
   </SectionHead>
   <div class="grid">
     {coopPreview.map((c, i) => <Polaroid chicken={c} tilt={tilts[i % tilts.length]} tape={tapes[i % 2]} />)}
@@ -26,11 +51,96 @@ const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
     padding-block: 80px 40px;
   }
 
+  .meet-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding-top: 22px;
+  }
+
+  .meet-note {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--red-text);
+    transform: rotate(-3deg);
+  }
+
+  /* Narrow screens: the note follows the button, so it never runs into the hen */
+  @media (max-width: 640px) {
+    .meet-note {
+      order: 2;
+      font-size: 20px;
+    }
+
+    .meet-note svg {
+      display: none;
+    }
+  }
+
+  .meet-door {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* The hen sits behind the button; only her head shows above its edge */
+  .peek {
+    position: absolute;
+    z-index: 0;
+    right: 26px;
+    top: -27px;
+    transform-origin: 50% 100%;
+  }
+
+  .meet {
+    position: relative;
+    z-index: 1;
+    gap: 10px;
+    box-shadow: 4px 4px 0 var(--ink);
+    border-color: var(--ink);
+  }
+
+  @media (hover: hover) {
+    .meet:hover {
+      background: var(--forest);
+      translate: -2px -2px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .meet-door:has(.meet:hover) .peek,
+    .meet-door:has(.meet:focus-visible) .peek {
+      translate: -2px -9px;
+      rotate: -8deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .peek {
+      transition: translate 0.2s, rotate 0.2s;
+    }
+  }
+
+  /* Four polaroids: one column on phones, two by two on tablets, one row on desktops */
   .grid {
     margin-top: 44px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px 28px;
+  }
+
+  @media (min-width: 560px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .notes {
