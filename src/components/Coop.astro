@@ -1,0 +1,46 @@
+---
+import SectionHead from './SectionHead.astro';
+import Polaroid from './Polaroid.astro';
+import CoopNotes from './CoopNotes.astro';
+import { coopPreview, flock } from '../data/chickens';
+
+const tilts = [-2, 1.5, -1, 2];
+const tapes = ['var(--harvest)', 'var(--sage)'];
+const count = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][flock.length] ?? flock.length;
+---
+
+<section id="coop" class="wrap coop" aria-labelledby="coop-h" data-farm>
+  <SectionHead id="coop-h" title="The Coop" note="the actual team">
+    <a class="all" href="/coop/">Meet all {count}</a>
+  </SectionHead>
+  <div class="grid">
+    {coopPreview.map((c, i) => <Polaroid chicken={c} tilt={tilts[i % tilts.length]} tape={tapes[i % 2]} />)}
+  </div>
+  <div class="notes">
+    <CoopNotes />
+  </div>
+</section>
+
+<style>
+  .coop {
+    padding-block: 80px 40px;
+  }
+
+  .all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  .grid {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 36px 28px;
+  }
+
+  .notes {
+    margin-top: 48px;
+  }
+</style>

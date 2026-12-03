@@ -1,0 +1,68 @@
+---
+import SectionHead from './SectionHead.astro';
+import { garden } from '../data/garden';
+---
+
+<section id="garden" class="wrap garden" aria-labelledby="garden-h" data-farm>
+  <SectionHead id="garden-h" title="The Garden" note="photos once spring comes" />
+  <div class="beds">
+    {
+      garden.map((b) => (
+        <div class="bed">
+          <h3 class="hand">{b.bed}</h3>
+          <ul>
+            {b.plants.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .garden {
+    padding-block: 40px;
+  }
+
+  .beds {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    border: 2px dashed var(--ink);
+    border-radius: 10px;
+  }
+
+  .bed {
+    padding: 18px 22px 20px;
+  }
+
+  .bed + .bed {
+    border-left: 1.5px dashed var(--rule);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  ul {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+
+  li + li {
+    margin-top: 2px;
+  }
+
+  @media (max-width: 520px) {
+    .bed + .bed {
+      border-left: 0;
+      border-top: 1.5px dashed var(--rule);
+    }
+  }
+</style>
