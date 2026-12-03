@@ -96,13 +96,6 @@ export const more: SmallProject[] = [
     repo: 'https://github.com/kutpat/market-stream-gateway',
   },
   {
-    name: 'Pulsewatch',
-    year: '2026',
-    tech: 'Rust, Tokio, Axum, SQLx',
-    text: 'Asynchronous uptime monitoring for websites and APIs.',
-    repo: 'https://github.com/kutpat/pulsewatch',
-  },
-  {
     name: 'Temporal Fusion Transformer',
     year: '2025',
     tech: 'Python, PyTorch',
@@ -149,5 +142,12 @@ export const more: SmallProject[] = [
     tech: 'Python, Tkinter',
     text: 'Desktop tools for teachers, with a seat-plan generator.',
     repo: 'https://github.com/kutpat/BLL',
+  },
+  {
+    name: 'Pulsewatch',
+    year: '2022',
+    tech: 'Rust, Tokio, Axum, SQLx',
+    text: 'Asynchronous uptime monitoring for websites and APIs.',
+    repo: 'https://github.com/kutpat/pulsewatch',
   },
 ];
