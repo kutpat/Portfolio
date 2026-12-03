@@ -45,7 +45,7 @@ import { profile } from '../data/profile';
   }
 
   .intro {
-    flex: 1 1 380px;
+    flex: 1 1 420px;
     min-width: 0;
   }
 
@@ -88,11 +88,39 @@ import { profile } from '../data/profile';
     gap: 12px;
   }
 
+  /* Three stakes planted in one strip of ground, on every screen size */
   .stakes {
+    position: relative;
     margin-top: 40px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 18px 16px;
+    padding-inline: 4px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 150px));
+    align-items: end;
+    gap: 14px;
+    max-width: 500px;
+  }
+
+  .stakes::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: -8px;
+    right: -8px;
+    bottom: -4px;
+    height: 12px;
+    background: var(--parchment);
+    border-top: 2px solid var(--ink);
+  }
+
+  .stakes::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    left: -8px;
+    right: -8px;
+    bottom: 8px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='10'%3E%3Cpath d='M10 10 L13 2 L15 10 M17 10 L19 4 M47 10 L50 3 L52 10 M54 10 L57 5' fill='none' stroke='%238A9A6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      repeat-x left bottom;
   }
 </style>

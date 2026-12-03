@@ -50,6 +50,12 @@
     cursor: pointer;
   }
 
+  @media (max-width: 480px) {
+    button {
+      padding: 0 12px;
+    }
+  }
+
   /* Visual state follows data-mode, so it is right before any script runs */
   :global(html:not([data-mode='office'])) [data-set-mode='farm'],
   :global(html[data-mode='office']) [data-set-mode='office'] {

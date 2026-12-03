@@ -10,77 +10,79 @@ import { profile } from '../data/profile';
     <span class="brand-name"><M k="brand" /></span>
     <span class="hand brand-by" data-farm>by Taylan Kutbay</span>
   </a>
-  <div class="head-right">
-    <nav aria-label="Main">
-      {
-        nav.map((item) =>
-          item.farm && item.office ? (
-            <a href={item.href}>
-              <span data-farm>{item.farm}</span>
-              <span data-office>{item.office}</span>
-            </a>
-          ) : item.farm ? (
-            <a href={item.href} data-farm>
-              {item.farm}
-            </a>
-          ) : (
-            <a href={item.href} data-office>
-              {item.office}
-            </a>
-          ),
-        )
-      }
-      <a class="cv" href={profile.cv}>Résumé</a>
-    </nav>
+  <nav aria-label="Main">
+    {
+      nav.map((item) =>
+        item.farm && item.office ? (
+          <a href={item.href}>
+            <span data-farm>{item.farm}</span>
+            <span data-office>{item.office}</span>
+          </a>
+        ) : item.farm ? (
+          <a href={item.href} data-farm>
+            {item.farm}
+          </a>
+        ) : (
+          <a href={item.href} data-office>
+            {item.office}
+          </a>
+        ),
+      )
+    }
+    <a class="cv" href={profile.cv}>Résumé</a>
+  </nav>
+  <div class="toggle">
     <ModeToggle />
   </div>
 </header>
 
 <style>
+  /* Phones and tablets: brand and toggle on top, the links in their own row */
   .head {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand toggle'
+      'nav nav';
     align-items: center;
-    justify-content: space-between;
-    gap: 12px 28px;
-    padding-block: 18px;
+    gap: 6px 12px;
+    padding-block: 16px 6px;
   }
 
   .brand {
+    grid-area: brand;
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 10px;
+    flex-direction: column;
     text-decoration: none;
   }
 
   .brand-name {
     font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1;
+    font-size: 24px;
+    line-height: 1.1;
   }
 
   .brand-by {
-    font-size: 22px;
+    font-size: 20px;
+    line-height: 1;
     color: var(--red-text);
   }
 
-  .head-right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 24px;
-  }
-
   nav {
+    grid-area: nav;
     display: flex;
     flex-wrap: wrap;
-    column-gap: 20px;
+    column-gap: 18px;
     font-size: 15px;
     font-weight: 500;
   }
 
+  .toggle {
+    grid-area: toggle;
+  }
+
   nav a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -89,11 +91,57 @@ import { profile } from '../data/profile';
 
   nav a.cv {
     text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* A hand-drawn underline on hover */
+  nav a:not(.cv)::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 8px;
+    height: 6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C15 1 30 5 45 2 C50 1 55 2 59 3' fill='none' stroke='%23A23B3D' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      no-repeat center / 100% 100%;
+    opacity: 0;
   }
 
   @media (hover: hover) {
+    nav a:not(.cv):hover::after {
+      opacity: 1;
+    }
+
     nav a:hover {
-      text-decoration: underline;
+      color: var(--ink);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .head {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand nav toggle';
+      gap: 12px 32px;
+      padding-block: 18px;
+    }
+
+    .brand {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-size: 26px;
+    }
+
+    .brand-by {
+      font-size: 22px;
+    }
+
+    nav {
+      justify-content: flex-end;
+      column-gap: 22px;
     }
   }
 </style>
